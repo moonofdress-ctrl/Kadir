@@ -35,13 +35,14 @@ Both finished Shorts are single Blender scripts where every frame is a function 
 - Not in git: `build/` (frames, about 7 GB an episode) and `renders/` (the MP4s). A new PC renders all frames
   again (about 1.5 hours an episode) before it can change one part.
 - Third Short, `coca-cola-dollar` (branch `shorts/coca-cola-contract`, started 30 Nov on the second PC): script approved by the user;
-  `film3d/film.py` has all five sets, six puppets and every shot, blocked on a DRAFT timeline (no voice yet).
+  `film3d/film.py` has all five sets, six puppets, every shot and three second angles, blocked on a DRAFT timeline (no voice yet).
+  All 23 painted pictures are in `assets/art` (how they were made: the top of `assets/art/prompts_art.md`).
   `python -I coca-cola-dollar/film3d/prep.py` makes the textures and the draft timeline; `python -I coca-cola-dollar/film3d/check.py`
-  renders 21 check stills onto `build/sheet_1.jpg` (last one kept as `storyboard_draft.jpg`).
+  renders 21 check stills onto `build/sheet_1.jpg` (the last one is kept as `storyboard_draft.jpg`).
   Owed: the user's `audio/voice_arthur.wav` and `audio/asides_dylan.wav` (texts beside them), then align, pace, `build_audio.py`,
-  re-check every shot on the real clock, second angles (`ins`), frames, `film_post.py` (its caption key words and output name
-  are still the credit card's). Painted art is optional: `assets/art/prompts_art.md`; code-drawn stand-ins are used until then.
-  Before publishing, open a source for the one-dollar price (script.md, Check before you publish).
+  `check.py` again on the real clock (every shot, and more second angles where a view holds over three seconds), frames,
+  `film_post.py coca-cola-dollar frames coca-cola-dollar` with `FILM_KEYWORDS` set for this script's key words.
+  The one-dollar price is sourced (script.md, Check before you publish).
 - State: credit card Short uploaded by the user on 30 Nov; Netflix Short had a last polish pass the same day
   (city insert at line 6, close-up in aside 3, wider tower insert).
 
@@ -65,3 +66,7 @@ Each of these cost a render round. The first still sheet of a new film had every
   off. Start it one or two words earlier and let it land on the word.
 - **Words are looked up with alternatives.** Whisper writes numbers its own way ("$1", "12", "1,000"): `wm(line, "twelve", "12")`.
 - **Check stills are named by words, not seconds** (`film3d/check.py`), so the same check works on the draft timeline and the real one.
+- **A torso is asked for without sleeves.** A generated torso with sleeves doubles the puppet's ink arms. A puppet's torso takes
+  its height from its picture (`th()` in the Coca-Cola film), not from a fixed number: painted art is not shaped like the stand-ins.
+- **Generated art comes four to a sheet on white**, and `film3d/cut_sheet.py` cuts it apart by a flood fill from the border.
+  A global white key (what `compose_art.py` does when a picture has no transparency) eats shirts, labels and lenses.

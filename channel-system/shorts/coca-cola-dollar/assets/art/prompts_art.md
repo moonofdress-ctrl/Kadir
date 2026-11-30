@@ -1,5 +1,11 @@
 # Art for the Coca-Cola Short
 
+**Done on 30 Nov 2026.** All 23 pictures below are in this folder. They were generated with Canva's image generator from these
+descriptions, with nine of the channel's existing pictures as the style reference, four objects to a sheet on a white ground, and
+cut apart with `python -I coca-cola-dollar/film3d/cut_sheet.py <sheet.png> 2x2 name1,name2,name3,name4` (it removes the ground by
+a flood fill from the border, so a white shirt or label stays). Torsos must be asked for as SLEEVELESS: a torso drawn with sleeves
+doubles the puppet's ink arms. To redo one picture, generate it again and cut it the same way, then run `prep.py`.
+
 Make each image below and save it as a PNG with a transparent background, with exactly the file name given, into this folder:
 
 `channel-system\shorts\coca-cola-dollar\assets\art`

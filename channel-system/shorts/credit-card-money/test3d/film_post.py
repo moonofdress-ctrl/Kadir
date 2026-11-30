@@ -40,7 +40,7 @@ def chunks():
         if cut and c[3] == "a": c[1] = cut
     return out
 CAPS = chunks()
-KEY = re.compile(r"\d|BILLION|MILLION|HUNDRED|DOLLAR|PERCENT|NINETY|EIGHT|TWENTY|FIFTY|SIXTY|SEVENTEEN|CENTS|FREE")
+KEY = re.compile(os.environ.get("FILM_KEYWORDS") or r"\d|BILLION|MILLION|HUNDRED|DOLLAR|PERCENT|NINETY|EIGHT|TWENTY|FIFTY|SIXTY|SEVENTEEN|CENTS|FREE")   # another Short sets FILM_KEYWORDS
 PUNCH = [ts for name, ts in EV["sfx"] if name in ("pop", "boom")]
 FONT = ImageFont.truetype(r"C:\Windows\Fonts\ariblk.ttf", 60)
 def scale_im(im):

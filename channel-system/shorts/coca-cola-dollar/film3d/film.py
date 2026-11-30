@@ -28,16 +28,17 @@ def pic(n, name, fallback, w, loc=None, emit=0.35, parent=None):
     p = A(name, fallback); return quad(n, w, w / asp(p), img_mat(p, emit=emit), loc=loc or PARK, parent=parent)
 
 # ------------------------------------------------------------------ the cast
-BOSS = Puppet("boss", 0.2, A("boss_torso", "torso_boss.png"), 0.46, 0.5, 0.72, T("shoe_brown.png"),
-              [ov("boss_hat", "hat_boater.png", 0.86, 0.0, 0.37, -5), ov("boss_mustache", "mustache_walrus.png", 0.5, 0.0, -0.22, 0)])
-LAWA = Puppet("lawa", 0.27, A("lawyer_a_torso", "torso_lawyer_a.png"), 0.36, 0.5, 0.66, T("shoe_black.png"),
-              [ov("lawyer_a_hat", "hat_bowler_a.png", 0.84, 0.0, 0.43, -4), ov("lawyer_a_glasses", "specs.png", 0.72, 0.0, -0.12, 0)], up=0.27, fore=0.26)
-LAWB = Puppet("lawb", 0.15, A("lawyer_b_torso", "torso_lawyer_b.png"), 0.46, 0.5, 0.72, T("shoe_black.png"),
-              [ov("lawyer_b_hat", "hat_bowler_b.png", 0.84, 0.0, 0.43, 5), ov("banker_mustache", "mustache_walrus.png", 0.5, 0.0, -0.2, 0)])
-JUDGE = Puppet("judge", 0.2, A("judge_torso", "torso_robe.png"), 0.5, 0.52, 0.72, T("shoe_black.png"),
-               [ov("judge_hair", "hair_judge.png", 1.1, 0.0, 0.0, 0), ov("judge_glasses", "specs.png", 0.72, 0.0, -0.12, 0)])
-JERK = Puppet("jerk", 0.2, A("jerk_torso", "torso_jerk.png"), 0.44, 0.5, 0.7, T("shoe_white.png"),
-              [ov("jerk_hat", "hat_jerk.png", 0.7, 0.0, 0.46, -6)])
+def th(name, fallback, tw): return tw / asp(A(name, fallback))          # a torso as tall as its picture makes it
+BOSS = Puppet("boss", 0.2, A("boss_torso", "torso_boss.png"), 0.47, th("boss_torso", "torso_boss.png", 0.47), 0.72, T("shoe_brown.png"),
+              [ov("boss_hat", "hat_boater.png", 0.9, 0.0, 0.36, -5), ov("boss_mustache", "mustache_walrus.png", 0.56, 0.0, -0.2, 0)])
+LAWA = Puppet("lawa", 0.16, A("lawyer_a_torso", "torso_lawyer_a.png"), 0.37, th("lawyer_a_torso", "torso_lawyer_a.png", 0.37), 0.66, T("shoe_black.png"),
+              [ov("lawyer_a_hat", "hat_bowler_a.png", 0.86, 0.0, 0.4, -4), ov("lawyer_a_glasses", "specs.png", 0.7, 0.0, -0.1, 0)], up=0.27, fore=0.26)   # a long frock coat over short legs
+LAWB = Puppet("lawb", 0.15, A("lawyer_b_torso", "torso_lawyer_b.png"), 0.47, th("lawyer_b_torso", "torso_lawyer_b.png", 0.47), 0.72, T("shoe_black.png"),
+              [ov("lawyer_b_hat", "hat_bowler_b.png", 0.86, 0.0, 0.4, 5), ov("banker_mustache", "mustache_walrus.png", 0.5, 0.0, -0.2, 0)])
+JUDGE = Puppet("judge", 0.2, A("judge_torso", "torso_robe.png"), 0.5, th("judge_torso", "torso_robe.png", 0.5), 0.72, T("shoe_black.png"),
+               [ov("judge_hair", "hair_judge.png", 1.22, 0.0, 0.02, 0), ov("judge_glasses", "specs.png", 0.7, 0.0, -0.08, 0)])
+JERK = Puppet("jerk", 0.2, A("jerk_torso", "torso_jerk.png"), 0.45, th("jerk_torso", "torso_jerk.png", 0.45), 0.7, T("shoe_white.png"),
+              [ov("jerk_hat", "hat_jerk.png", 0.74, 0.0, 0.42, -6)])
 CAST = (HERO_P, BOSS, LAWA, LAWB, JUDGE, JERK)
 for p in (BANK_P, OWN_P, CUS_P): p.root.location = PARK
 ARMS_X = dict(sl=42, el=96, sr=-42, er=-96)                         # arms folded
@@ -97,9 +98,9 @@ def build_office():
 build_office()
 PAGE = quad("page", 0.36, 0.36 * 700 / 520, img_mat(T("contract.png"), emit=0.08), loc=PARK, flat=True)
 DOLLAR = bill("dollar", 0.3, PARK, "peek"); DOLLAR2 = bill("dollar_grin", 0.3, PARK, "run")
-BOTTLE = pic("bottle", "bottle_plain", "bottle.png", 0.13)
+BOTTLE = pic("bottle", "bottle_plain", "bottle.png", 0.12)
 TXT1 = gold_text("txt_one", "$1", 0.34); TXTB = red_text("txt_billions", "BILLIONS", 0.3)
-TRUCK = pic("truck", "truck_red", "truck.png", 2.2, emit=1.0)
+TRUCK = pic("truck", "truck_red", "truck.png", 2.2, emit=1.0); TRUCK_H = 2.2 / asp(A("truck_red", "truck.png"))
 STRIP_O = strip("strip_office", 0.36, 14.0)
 PG_HOME = (DESK[0], DESK[1] - 0.2, DZ + 0.05); BILL_HOME = (DESK[0] + 0.62, DESK[1] - 0.25, DZ + 0.03 + 0.127)
 def page_at(loc, tilt=10): PAGE.location = loc; PAGE.rotation_euler = (R(tilt), 0, 0)
@@ -157,7 +158,7 @@ def build_map():
     for sx in (-2.6, 2.6):                                           # two shaded lamps hang over the table
         cyl(f"mp_cord_{sx}", 0.012, 3.0, (XM + sx, 2.6, 6.2), M_DARK, verts=6); cyl(f"mp_shade_{sx}", 0.5, 0.3, (XM + sx, 2.6, 4.6), M_GREEN, verts=28)
         cyl(f"mp_glow_{sx}", 0.4, 0.02, (XM + sx, 2.6, 4.44), mat(f"M_mpglow{sx}", (1, 0.85, 0.6), 0.5, emit=5, emit_col=(1, 0.78, 0.45)), verts=28)
-        light(f"mp_lamp_{sx}", 'POINT', (XM + sx, 2.5, 4.2), 300, (1, 0.8, 0.52), 0.4)
+        light(f"mp_lamp_{sx}", 'POINT', (XM + sx, 2.5, 4.2), 110, (1, 0.8, 0.52), 0.4)
     root = empty("map_root", (XM, MY, MZ)); root.rotation_euler = (TILT, 0, 0)
     n = len(OUTLINE); top = [ml(x, y) for x, y in OUTLINE]; bot = [ml(x, y, -0.1) for x, y in OUTLINE]
     me = bpy.data.meshes.new("map_slab"); me.from_pydata(top + bot, [], [tuple(range(n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)])
@@ -177,13 +178,13 @@ while len(PTS) < 380:
     if inside(x, y) and inside(x + 14, y) and inside(x - 14, y) and inside(x, y + 16): PTS.append((x, y))
 PTS[0], PTS[1] = (706, 322), (742, 372)                               # the first two plants: Chattanooga, then Atlanta
 PTS[2:] = sorted(PTS[2:], key=lambda p: math.hypot(p[0] - 706, p[1] - 322) + rg.uniform(0, 160))
-SHEDS = []
+SHEDS = []; SHED_A = asp(A("shed", "shed.png")); BOT_A = asp(A("bottle_plain", "bottle.png"))
 for i, (x, y) in enumerate(PTS):
     w = 0.3 if i < 2 else (0.17 if i < 60 else 0.095)
-    q = quad(f"shed_{i}", w, w * 320 / 300, img_mat(A("shed", "shed.png"), emit=0.4), parent=MAPROOT, loc=PARK); SHEDS.append((q, ml(x, y, w * 0.5), w))
-MBOT = [(quad(f"mbottle_{i}", 0.13, 0.13 * 520 / 200, img_mat(A("bottle_plain", "bottle.png"), emit=0.45), parent=MAPROOT, loc=PARK), ml(*PTS[10 + i * 11], 0.18)) for i in range(22)]
+    q = quad(f"shed_{i}", w, w / SHED_A, img_mat(A("shed", "shed.png"), emit=0.4), parent=MAPROOT, loc=PARK); SHEDS.append((q, ml(x, y, w / SHED_A * 0.5), w))
+MBOT = [(quad(f"mbottle_{i}", 0.1, 0.1 / BOT_A, img_mat(A("bottle_plain", "bottle.png"), emit=0.45), parent=MAPROOT, loc=PARK), ml(*PTS[10 + i * 11], 0.18)) for i in range(22)]
 PIECES = [(150, 210, 0.36), (300, 300, 0.4), (420, 170, 0.36), (840, 170, 0.3), (760, 440, 0.3), (450, 420, 0.34), (690, 250, 0.4), (540, 300, 0.62)]   # bought back one by one; the last is the big one
-M_PIECE = mat("M_piece", (0.9, 0.52, 0.06), 0.6, emit=0.1, emit_col=(1.0, 0.55, 0.06))
+M_PIECE = mat("M_piece", (0.72, 0.36, 0.04), 0.7)
 PATCH = [(cyl(f"patch_{i}", r, 0.012, PARK, M_PIECE, parent=MAPROOT, verts=40), ml(x, y, 0.008), (x, y)) for i, (x, y, r) in enumerate(PIECES)]
 MSACK = [pic(f"msack_{i}", "money_sack", "money_sack.png", 0.34, emit=0.4) for i in range(len(PIECES))]
 SLICES = [pic(f"slice_{i}", "map_slice", "map_slice.png", 0.3, emit=0.4) for i in range(6)]
@@ -217,10 +218,10 @@ def build_store():
     f2 = light("store_fill2", 'AREA', (XR + 2.8, -1.4, 1.4), 60, (0.5, 0.65, 1.0), 2.5); aim(f2, (XR, 1.6, 1.0))
 build_store()
 for _i, (_x, _z) in enumerate(((0.7, 1.03), (1.5, 1.03), (2.3, 1.03), (1.1, 2.13), (1.9, 2.13), (2.7, 2.13))):
-    pic(f"sr_sack_{_i}", "sugar_sack", "sugar_sack.png", 0.72, loc=(XR + _x, 2.75, _z + 0.72 * 460 / 420 / 2 - 0.03), emit=0.3)
+    pic(f"sr_sack_{_i}", "sugar_sack", "sugar_sack.png", 0.56, loc=(XR + _x, 2.75, _z + 0.56 / asp(A("sugar_sack", "sugar_sack.png")) / 2 - 0.02), emit=0.3)
 BAR = box("sr_bar", (0.26, 0.03, 1.0), (0, 0, 0), M_RED)        # made at the origin: box() bakes its place into the mesh, and this one moves
 ARROW = cyl("sr_arrow", 0.22, 0.03, PARK, M_RED, rot=(R(90), 0, 0), verts=3)
-JUG = pic("jug", "syrup_jug", "jug.png", 0.44); LOCK = pic("padlock", "padlock", "padlock.png", 0.2, emit=0.5); FIXED = red_text("txt_fixed", "FIXED PRICE", 0.11)
+JUG = pic("jug", "syrup_jug", "jug.png", 0.44); LOCK = pic("padlock", "padlock", "padlock.png", 0.13, emit=0.5); FIXED = red_text("txt_fixed", "FIXED PRICE", 0.11)
 STRIP_R = strip("strip_store", 0.3, 9.0)
 
 # ------------------------------------------------------------------ SET: the courtroom
@@ -378,13 +379,13 @@ shot("5 everywhere", C["s5"], C["s6a"], [(t, (XM - 0.6, -4.3, 2.6), mw(480, 300)
 # --- line 6: the fixed syrup price, then sugar
 BR = (TBL[0] + 0.72, 1.35, 0); RA, RB = (XR - 1.0, 1.1, 0), (XR - 1.55, 1.45, 0); JUGP = (TBL[0], TBL[1], TZ + 0.23)
 def store(t, st, pull=0.0):
-    JUG.location = (JUGP[0] + 0.05 * pull * math.sin(t * 22), JUGP[1], JUGP[2]); LOCK.location = (JUGP[0] - 0.02, JUGP[1] - 0.03, JUGP[2] - 0.02)
+    JUG.location = (JUGP[0] + 0.05 * pull * math.sin(t * 22), JUGP[1], JUGP[2]); LOCK.location = (JUGP[0] - 0.01, JUGP[1] - 0.03, JUGP[2] - 0.12)
     STRIP_R.location = (JUGP[0] - 0.02, JUGP[1] - 0.26, TZ + 0.004); STRIP_R.rotation_euler = (0, 0, R(180)); STRIP_R.scale = (0.8, 1, 1)
     g = sm((t - (T_SHOT - 0.15)) / 0.9); hgt = 0.14 + 0.92 * g
     BAR.location = (XR - 1.6, 3.04, 1.57 + hgt / 2); BAR.scale = (1, 1, hgt); ARROW.location = (XR - 1.6, 3.06, 1.57 + hgt + 0.16); ARROW.rotation_euler = (R(90), 0, 0)
 t = C["s6a"]
-shot("6a fixed", C["s6a"], C["s6b"], [(t, (TBL[0] + 0.1, -0.9, 1.25), (JUGP[0], JUGP[1], JUGP[2] - 0.02), 40), (T_FIXED + 0.5, (TBL[0] + 0.08, -0.5, 1.2), (JUGP[0], JUGP[1], JUGP[2] - 0.02), 46), (C["s6b"], (TBL[0] + 0.08, -0.4, 1.2), (JUGP[0], JUGP[1], JUGP[2] - 0.02), 46)], [],
-     lambda t, st: (store(t, st), pop(FIXED, t, T_FIXED, (JUGP[0], JUGP[1] - 0.06, JUGP[2] + 0.36))), fstop=2.8, dip=True)
+shot("6a fixed", C["s6a"], C["s6b"], [(t, (TBL[0] + 0.1, -1.3, 1.3), (JUGP[0], JUGP[1], JUGP[2] + 0.1), 40), (T_FIXED + 0.5, (TBL[0] + 0.08, -0.9, 1.26), (JUGP[0], JUGP[1], JUGP[2] + 0.12), 44), (C["s6b"], (TBL[0] + 0.08, -0.8, 1.26), (JUGP[0], JUGP[1], JUGP[2] + 0.12), 44)], [],
+     lambda t, st: (store(t, st), pop(FIXED, t, T_FIXED, (JUGP[0] - 0.02, JUGP[1] - 0.06, JUGP[2] + 0.5), size=0.85)), fstop=2.8, dip=True)
 t = C["s6b"]
 shot("6b sugar", C["s6b"], C["s6c"], [(t, (XR - 0.7, -2.2, 1.6), (XR - 1.25, 3.0, 1.75), 30), (T_SHOT + 0.8, (XR - 0.8, -1.9, 1.7), (XR - 1.3, 3.0, 1.9), 31), (C["s6c"], (XR - 0.8, -1.8, 1.7), (XR - 1.3, 3.0, 1.92), 31)],
      [who(BOSS, (XR - 0.75, 1.7, 0), [(t, P(sl=-20, el=-20, sr=20, er=20)), (T_SHOT, P(sl=-150, el=-20, sr=150, er=20, tilt=-8, sq=1.05))], [(t, "neutral"), (T_SHOT - 0.05, "shock")])],
@@ -404,9 +405,9 @@ def court(t, st, t_roll, gavel=True):
         DROP.location = (BEN[0] + 0.25, BEN[1] - 0.47, BZ / 2 + 0.04); STRIP_C.location = (BEN[0] + 0.25, BEN[1] - 0.5 - 9.5 * k, 0.012)
     if gavel and "judge" in st:
         hit = max(0, 1 - abs(t - T_PERM) / 0.14); hold(JUDGE, "r", st, GAVEL, (0.12, -0.06, 0.12), 1.0, (0, R(-50 + 70 * hit), 0))
-    if t >= T_PERM: pop(PERM, t, T_PERM, (BEN[0] - 0.6, BEN[1] - 0.5, 1.0), size=0.9)
+    if t >= T_PERM: pop(PERM, t, T_PERM, (BEN[0] + 0.75, 3.5, 2.75), size=0.8)        # on the panel behind the bench, clear of everyone
 t = C["s7a"]
-shot("7a the judge reads", C["s7a"], C["s7b"], [(t, (XC + 0.2, -4.4, 1.5), (XC, 2.6, 1.9), 28), (T_READ + 0.6, (XC + 0.4, -3.0, 0.7), (XC + 0.2, 2.4, 1.7), 26), (T_EXIT, (XC + 0.5, -2.6, 0.5), (XC + 0.2, 2.4, 1.6), 24), (T_PERM + 0.2, (XC + 0.1, -2.2, 1.6), (XC - 0.1, 2.5, 1.75), 30), (C["s7b"], (XC + 0.1, -2.0, 1.6), (XC - 0.1, 2.5, 1.77), 30)],
+shot("7a the judge reads", C["s7a"], C["s7b"], [(t, (XC + 0.2, -4.4, 1.5), (XC, 2.6, 1.9), 28), (T_READ + 0.6, (XC + 0.4, -3.0, 0.7), (XC + 0.2, 2.4, 1.7), 26), (T_EXIT, (XC + 0.5, -2.6, 0.5), (XC + 0.2, 2.4, 1.6), 24), (T_PERM + 0.2, (XC + 0.1, -3.6, 1.6), (XC, 2.5, 1.6), 28), (C["s7b"], (XC + 0.1, -3.4, 1.6), (XC, 2.5, 1.62), 28)],
      [who(JUDGE, JG, [(t, P(sl=-30, el=-70, sr=30, er=70, lean=6)), (T_PERM - 0.25, P(sl=-30, el=-70, sr=150, er=10, tilt=-4)), (T_PERM, P(sl=-30, el=-70, sr=70, er=30, lean=10)), (T_PERM + 0.5, P(sl=-30, el=-70, sr=40, er=60))], [(t, "look_down"), (T_EXIT - 0.2, "side_eye"), (T_PERM - 0.2, "neutral")], blink=(t + 1.1,)),
       who(BOSS, KB, [(t, P(sl=-20, el=-40, sr=20, er=40)), (T_PERM, P(sl=-150, el=-20, sr=150, er=20, sq=0.94, tilt=-8))], [(t, "worried"), (T_PERM, "shock")]),
       who(LAWA, KA, P(**ARMS_X), [(t, "sly"), (T_PERM, "grin")]), who(LAWB, KL, [(t, P(**ARMS_X)), (T_PERM + 0.1, P(sl=-150, el=-20, sr=150, er=20, sq=1.05))], [(t, "happy"), (T_PERM, "laugh")])],
@@ -443,12 +444,12 @@ def p9(t, st, truck=True):
     office_dress(t); STRIP_O.location = (PG_HOME[0], PG_HOME[1] - 0.24, DZ + 0.035); STRIP_O.rotation_euler = (0, 0, R(180)); STRIP_O.scale = (1, 1, 1)
     if truck:                                                    # it rolls in, is square in the pane on "door", then creeps on
         k = sm((t - (T_TRUCK - 0.3)) / max(0.4, T_DOOR - 0.25 - (T_TRUCK - 0.3)))
-        TRUCK.location = (WIN[0] + 3.5 - 3.3 * k - 0.12 * max(0, t - T_DOOR), 5.0, 1.42 + 2.2 * 520 / 900 / 2 + 0.008 * math.sin(t * 30)); TRUCK.scale = (-1, 1, 1)
+        TRUCK.location = (WIN[0] + 3.5 - 3.3 * k - 0.12 * max(0, t - T_DOOR), 5.0, 1.4 + TRUCK_H / 2 + 0.008 * math.sin(t * 30)); TRUCK.scale = (-1, 1, 1)
 t = C["s9a"]
 shot("9a forever was", C["s9a"], C["s9b"], [(t, (XO + 0.9, 0.3, 1.1), (BILL_HOME[0], DESK[1], 1.0), 44), (T_FOREVER, (XO + 0.3, -0.9, 1.5), (DESK[0], DESK[1] - 0.6, 0.7), 30), (C["s9b"], (XO + 0.25, -1.3, 1.6), (DESK[0], DESK[1] - 0.9, 0.6), 28)], [],
      lambda t, st: p9(t, st, False), fstop=3.2, dip=True)
 t = C["s9b"]
-shot("9b the truck", C["s9b"], C["s9c"], [(t, (XO + 1.7, -0.5, 1.5), (XO + 1.7, 3.0, 1.55), 32), (T_DOOR - 0.2, (XO + 2.1, 1.1, 1.95), (WIN[0] + 0.15, 5.0, 2.0), 44), (C["s9c"], (XO + 2.12, 1.25, 1.95), (WIN[0] + 0.1, 5.0, 2.0), 46)],
+shot("9b the truck", C["s9b"], C["s9c"], [(t, (XO + 1.7, -0.5, 1.5), (XO + 1.7, 3.0, 1.55), 32), (T_DOOR - 0.2, (XO + 2.2, 0.4, 1.95), (WIN[0] + 0.2, 5.0, 2.05), 31), (C["s9c"], (XO + 2.2, 0.6, 1.95), (WIN[0] + 0.15, 5.0, 2.05), 32)],
      [who(HERO_P, HW, [(t, P(sr=20, er=30)), (T_TRUCK, P(sr=120, er=20, tilt=6))], [(t, "neutral"), (T_TRUCK, "side_eye"), (T_DOOR, "confused")])], lambda t, st: p9(t, st), fstop=5.6)
 t = C["s9c"]
 shot("9c somebody else's", C["s9c"], C["a4"], [(t, (XO + 0.85, 0.2, 1.12), (BILL_HOME[0], DESK[1], 1.0), 44), (C["a4"], (XO + 0.82, 0.4, 1.1), (BILL_HOME[0], DESK[1], 1.0), 50)], [],
@@ -456,6 +457,13 @@ shot("9c somebody else's", C["s9c"], C["a4"], [(t, (XO + 0.85, 0.2, 1.12), (BILL
 t = C["a4"]
 shot("a4 it is", C["a4"], DUR + 1, [(t, (XO + 0.9, -0.3, 1.2), (XO + 1.05, 2.3, 1.08), 34), (DUR, (XO + 0.92, 0.0, 1.18), (XO + 1.05, 2.3, 1.08), 36)],
      [who(HERO_P, HW, [(t, P(sr=120, er=20, tilt=6)), (t + 0.3, P(sl=-40, el=-70, sr=40, er=70, tilt=-6))], [(t, "confused"), (A4["end"], "happy")], talk=[(A4["start"], A4["end"])])], lambda t, st: p9(t, st), fstop=2.8)
+
+# ------------------------------------------------------------------ second angles: no shot holds one view for more than about three seconds
+BH = (GIANT[0], GIANT[1], GIANT[2] + 1.14 * GSC)                       # the giant's face
+ins(T_BEST - 0.1, T_RIGHT - 0.1, [(T_BEST - 0.1, (XM + 0.5, -2.2, 3.0), BH, 44), (T_RIGHT - 0.1, (XM + 0.45, -1.9, 3.0), BH, 46)], 4)                      # the boss, delighted
+_j = (JG[0], JG[1], JG[2] + 1.1)
+ins(T_EXIT - 0.5, T_PERM - 0.3, [(T_EXIT - 0.5, (XC + 0.3, -0.4, 2.3), _j, 46), (T_PERM - 0.3, (XC + 0.25, -0.2, 2.3), _j, 48)], 3.2)                      # the judge looks up from the page
+ins(PB_T[3] - 0.1, PB_T[5] + 0.1, [(PB_T[3] - 0.1, (XM - 0.6, -2.2, 3.0), BH, 44), (PB_T[5] + 0.1, (XM - 0.5, -1.9, 3.0), BH, 46)], 4)                    # the boss pays, and pays
 
 # ------------------------------------------------------------------ apply one time
 cam_d = bpy.data.cameras.new("CAM"); cam_d.sensor_fit = 'VERTICAL'; cam_d.sensor_height = 36; cam_d.clip_start = 0.05; cam_d.clip_end = 500; cam_d.dof.use_dof = True
