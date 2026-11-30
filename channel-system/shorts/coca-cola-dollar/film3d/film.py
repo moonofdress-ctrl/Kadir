@@ -75,8 +75,8 @@ def build_office():
     box("of_back_l", (4.8, 0.3, 5), (XO - 1.1, 3.3, 2.5), M_OW); box("of_back_r", (0.5, 0.3, 5), (XO + 3.35, 3.3, 2.5), M_OW)
     box("of_back_lo", (1.8, 0.3, 1.3), (WIN[0], 3.3, 0.65), M_OW); box("of_back_hi", (1.8, 0.3, 1.4), (WIN[0], 3.3, 3.7), M_OW)
     box("of_wains", (4.8, 0.06, 1.1), (XO - 1.1, 3.12, 0.55), M_CWOOD); box("of_rail", (4.8, 0.1, 0.07), (XO - 1.1, 3.1, 1.12), M_CWOOD2)
-    for dx in (-0.9, 0, 0.9): box(f"of_wm_{dx}", (0.07, 0.1, 1.72), (WIN[0] + dx, 3.16, WIN[1]), M_CWOOD2)
-    for dz in (-0.86, 0, 0.86): box(f"of_wh_{dz}", (1.9, 0.1, 0.07), (WIN[0], 3.16, WIN[1] + dz), M_CWOOD2)
+    for dx in (-0.9, 0.9): box(f"of_wm_{dx}", (0.07, 0.1, 1.72), (WIN[0] + dx, 3.16, WIN[1]), M_CWOOD2)
+    for dz in (-0.86, 0.86): box(f"of_wh_{dz}", (1.9, 0.1, 0.07), (WIN[0], 3.16, WIN[1] + dz), M_CWOOD2)
     box("of_sill", (2.0, 0.24, 0.07), (WIN[0], 3.08, 1.27), M_CWOOD2)
     box("of_sky", (9, 0.05, 6), (WIN[0], 7.4, 2.6), M_DAY); box("of_road", (9, 3.6, 0.1), (WIN[0], 5.3, 1.2), mat("M_road", (0.3, 0.3, 0.36), 0.8, emit=0.6))
     for i, (x, w, h, c) in enumerate(((-2.2, 1.6, 0.9, (0.5, 0.28, 0.2)), (-0.5, 1.5, 1.35, (0.62, 0.5, 0.34)), (1.1, 1.8, 1.05, (0.36, 0.3, 0.4)), (2.9, 1.5, 1.5, (0.55, 0.3, 0.22)))):
@@ -152,7 +152,12 @@ def ml(xi, yi, lz=0.0): return ((xi - 500) * MS, (310 - yi) * MS, lz)        # p
 def mw(xi, yi, lz=0.0):                                               # picture point -> world
     lx, ly, _ = ml(xi, yi); c, s_ = math.cos(TILT), math.sin(TILT); return (XM + lx, MY + ly * c - lz * s_, MZ + ly * s_ + lz * c)
 def build_map():
-    box("mp_floor", (40, 40, 0.1), (XM, 6, -0.05), mat("M_mpfloor", (0.02, 0.05, 0.07), 0.5)); box("mp_backdrop", (40, 0.3, 16), (XM, 13, 8), mat("M_mpback", (0.05, 0.1, 0.2), 0.9, emit=0.5, emit_col=(0.08, 0.16, 0.36)))
+    box("mp_floor", (40, 40, 0.1), (XM, 6, -0.05), mat("M_mpfloor", (0.02, 0.05, 0.07), 0.5)); box("mp_backdrop", (40, 0.3, 16), (XM, 7.6, 8), mat("M_mpback", (0.05, 0.12, 0.2), 0.9, emit=0.35, emit_col=(0.07, 0.16, 0.32)))
+    box("mp_wains", (40, 0.1, 1.6), (XM, 7.4, 0.8), M_CWOOD); box("mp_wrail", (40, 0.14, 0.1), (XM, 7.36, 1.64), M_CWOOD2)
+    for sx in (-2.6, 2.6):                                           # two shaded lamps hang over the table
+        cyl(f"mp_cord_{sx}", 0.012, 3.0, (XM + sx, 2.6, 6.2), M_DARK, verts=6); cyl(f"mp_shade_{sx}", 0.5, 0.3, (XM + sx, 2.6, 4.6), M_GREEN, verts=28)
+        cyl(f"mp_glow_{sx}", 0.4, 0.02, (XM + sx, 2.6, 4.44), mat(f"M_mpglow{sx}", (1, 0.85, 0.6), 0.5, emit=5, emit_col=(1, 0.78, 0.45)), verts=28)
+        light(f"mp_lamp_{sx}", 'POINT', (XM + sx, 2.5, 4.2), 300, (1, 0.8, 0.52), 0.4)
     root = empty("map_root", (XM, MY, MZ)); root.rotation_euler = (TILT, 0, 0)
     n = len(OUTLINE); top = [ml(x, y) for x, y in OUTLINE]; bot = [ml(x, y, -0.1) for x, y in OUTLINE]
     me = bpy.data.meshes.new("map_slab"); me.from_pydata(top + bot, [], [tuple(range(n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)])
@@ -208,7 +213,7 @@ def build_store():
     box("sr_board_axis", (1.2, 0.02, 0.03), (XR - 1.6, 3.08, 1.55), M_DARK); box("sr_board_axis2", (0.03, 0.02, 1.3), (XR - 2.2, 3.08, 2.2), M_DARK)
     cyl("sr_bulb_cord", 0.008, 1.1, (XR, 1.6, 3.75), M_DARK, verts=6); sphere("sr_bulb", 0.09, (XR, 1.6, 3.15), mat("M_srbulb", (1, 0.85, 0.6), 0.5, emit=6, emit_col=(1, 0.75, 0.4)))
     light("sr_bulb_l", 'POINT', (XR, 1.5, 3.0), 260, (1, 0.78, 0.5), 0.3)
-    k = light("store_key", 'AREA', (XR - 2.0, -3.0, 3.2), 200, (1.0, 0.8, 0.6), 3.0); aim(k, (XR, 1.6, 1.0))
+    k = light("store_key", 'AREA', (XR - 2.0, -3.0, 3.2), 140, (1.0, 0.8, 0.6), 3.0); aim(k, (XR, 1.6, 1.0))
     f2 = light("store_fill2", 'AREA', (XR + 2.8, -1.4, 1.4), 60, (0.5, 0.65, 1.0), 2.5); aim(f2, (XR, 1.6, 1.0))
 build_store()
 for _i, (_x, _z) in enumerate(((0.7, 1.03), (1.5, 1.03), (2.3, 1.03), (1.1, 2.13), (1.9, 2.13), (2.7, 2.13))):
@@ -234,7 +239,7 @@ def build_court():
     for sx in (-2.4, 2.4):
         box(f"ct_rail_{sx}", (1.8, 0.08, 0.08), (XC + sx, 0.3, 0.95), M_CWOOD2)
         for k in range(5): box(f"ct_rpost_{sx}_{k}", (0.06, 0.06, 0.95), (XC + sx - 0.8 + 0.4 * k, 0.3, 0.475), M_CWOOD)
-    k = light("court_key", 'AREA', (XC - 2.2, -4.0, 4.2), 420, (0.72, 0.82, 1.0), 4.0); aim(k, (XC, 2.2, 1.4))
+    k = light("court_key", 'AREA', (XC - 2.2, -4.0, 4.2), 330, (0.72, 0.82, 1.0), 4.0); aim(k, (XC, 2.2, 1.4))
     f2 = light("court_fill2", 'AREA', (XC + 3.0, -2.0, 1.6), 90, (1.0, 0.7, 0.5), 2.5); aim(f2, (XC, 2.0, 1.2))
     light("court_rim", 'AREA', (XC, 3.3, 4.6), 260, (0.5, 0.65, 1.0), 2.4, rot=(R(-70), 0, 0))
 build_court()
@@ -269,12 +274,12 @@ def who(p, pos, pose, face, walk=(), talk=(), blink=()):
 def hold(p, side, st, o, d=(0, -0.05, 0.02), size=1.0, rot=(0, 0, 0)):
     h = p.hand(side, *st[p.name]); o.location = (h.x + d[0], h.y + d[1], h.z + d[2]); o.scale = (size,) * 3; o.rotation_euler = rot; return h
 
-BO = (DESK[0], 2.5, 0); LA, LB = (XO - 1.75, 1.2, 0), (XO - 2.35, 1.5, 0); HO = (XO + 1.25, 1.0, 0)   # the boss behind his desk, the lawyers, you
+BO = (DESK[0], 2.5, 0); LA, LB = (XO - 1.3, 1.25, 0), (XO - 1.9, 1.6, 0); HO = (XO + 1.25, 1.0, 0)   # the boss behind his desk, the lawyers, you
 # --- line 1: the page crosses the desk, one dollar comes back
 def p1a(t, st):
     u = sm((t - 0.15) / 1.3); page_at((DESK[0] - 0.05, DESK[1] + 0.1 - 0.4 * u, DZ + 0.05), 10)
 t = 0
-shot("1a the page", 0, C["s1b"], [(0, (XO - 0.05, 0.35, 1.75), (XO - 0.2, 1.9, 1.02), 42), (T_SOLD, (XO + 0.1, -1.3, 1.4), (XO - 0.3, 2.3, 1.2), 34), (C["s1b"], (XO + 0.2, -2.8, 1.6), (XO - 0.6, 2.9, 1.75), 27)],
+shot("1a the page", 0, C["s1b"], [(0, (XO - 0.1, 0.75, 1.62), (XO - 0.15, 2.1, 1.14), 44), (T_SOLD, (XO + 0.1, -1.3, 1.4), (XO - 0.3, 2.3, 1.2), 34), (C["s1b"], (XO + 0.2, -2.8, 1.6), (XO - 0.6, 2.9, 1.75), 27)],
      [who(BOSS, BO, [(0, P(sl=-30, el=-50, sr=20, er=20, lean=6)), (1.3, P(sl=-14, el=-30, sr=20, er=20)), (T_SOLD, P(sl=-60, el=-70, sr=70, er=40, tilt=5))], [(0, "sly"), (1.4, "happy"), (T_SOLD + 0.6, "grin")], blink=(0.9,)),
       who(LAWA, LA, P(sr=30, er=50), [(0, "side_eye"), (T_SOLD, "happy")]), who(LAWB, LB, P(**ARMS_X), "sly")], p1a, fstop=3.2)
 def p1b(t, st):
@@ -285,7 +290,7 @@ def p1b(t, st):
     pop(TXT1, t, T_ONE1 + 0.15, (BILL_HOME[0] + 0.05, DESK[1] + 0.2, DZ + 0.62))
 LA1 = (DESK[0] - 0.55, 1.05, 0)
 t = C["s1b"]
-shot("1b one dollar", C["s1b"], C["s1c"], [(t, (XO + 0.75, 0.2, 1.2), (BILL_HOME[0] - 0.1, DESK[1], 1.05), 40), (C["s1c"], (XO + 0.7, 0.45, 1.16), (BILL_HOME[0] - 0.06, DESK[1], 1.05), 44)],
+shot("1b one dollar", C["s1b"], C["s1c"], [(t, (XO + 0.6, -0.1, 1.25), (BILL_HOME[0] - 0.3, DESK[1] + 0.2, 1.12), 36), (C["s1c"], (XO + 0.58, 0.15, 1.22), (BILL_HOME[0] - 0.27, DESK[1] + 0.2, 1.12), 38)],
      [who(BOSS, BO, [(t, P(sl=-60, el=-70, sr=70, er=40)), (T_ONE1 + 0.2, P(sl=-30, el=-90, sr=30, er=90, tilt=-5, sq=1.04))], [(t, "grin"), (T_ONE1 + 0.25, "laugh")]),
       who(LAWA, LA1, [(t, P(sr=96, er=-10, lean=8)), (T_ONE1, P(sr=80, er=20, lean=10)), (T_ONE1 + 0.4, P(sr=20, er=20))], [(t, "sly"), (T_ONE1 + 0.3, "grin")])], p1b, fstop=2.8)
 def p1c(t, st):
@@ -313,12 +318,12 @@ t = C["s2"]
 shot("2 the fountain", C["s2"], C["s3a"], [(t, (XF + 0.5, -2.4, 1.55), (XF, 2.2, 1.45), 30), (T_PULLED - 0.3, (XF + 0.3, -0.7, 1.5), (CTR[0] + 0.18, CTR[1], 1.45), 38), (T_PULLED + 0.9, (XF + 0.25, -0.5, 1.48), (CTR[0] + 0.15, CTR[1], 1.4), 40),
                                                (T_DRANK + 0.1, (XF - 0.7, -1.0, 1.2), (HF[0] + 0.1, 1.0, 1.08), 38), (C["s3a"], (XF - 0.72, -0.85, 1.2), (HF[0] + 0.1, 1.0, 1.09), 39)],
      [who(JERK, JK, [(t, P(sl=-20, el=-40, sr=20, er=40)), (T_PULLED - 0.25, P(sl=-120, el=-40, sr=20, er=40, lean=-6)), (T_PULLED + 0.1, P(sl=-96, el=-30, sr=20, er=40, lean=-10)), (T_PULLED + 1.1, P(sl=-20, el=-40, sr=60, er=30))], [(t, "happy"), (T_PULLED, "grin")], blink=(t + 1.0,)),
-      who(HERO_P, HF, [(t, P(sr=20, er=30)), (T_DRANK - 0.5, P(sr=70, er=40)), (T_DRANK + 0.1, P(sr=112, er=64, tilt=-10)), (T_DRANK + 1.2, P(sr=60, er=50))], [(t, "happy"), (T_DRANK + 0.1, "blink"), (T_DRANK + 0.9, "grin")])], p2, fstop=2.8, dip=True)
+      who(HERO_P, HF, [(t, P(sr=20, er=30)), (T_DRANK - 0.5, P(sr=70, er=40)), (T_DRANK + 0.1, P(sr=112, er=64, tilt=-10)), (T_DRANK + 1.2, P(sr=60, er=50))], [(t, "happy"), (T_DRANK + 0.1, "look_down"), (T_DRANK + 0.9, "grin")])], p2, fstop=2.8, dip=True)
 
 # --- line 3: two lawyers, a signature, no end date
 def p3a(t, st): office_dress(t, dollar=False); hold(LAWA, "r", st, BOTTLE, (0.02, -0.05, 0.14))
 t = C["s3a"]
-shot("3a the lawyers", C["s3a"], C["s3b"], [(t, (XO - 1.3, -1.9, 1.3), (XO - 1.4, 1.6, 1.12), 30), (T_SIGNED - 0.4, (XO - 0.9, -1.7, 1.35), (XO - 0.9, 1.9, 1.12), 30), (C["s3b"], (XO - 0.5, -1.2, 1.35), (DESK[0], 2.2, 1.15), 34)],
+shot("3a the lawyers", C["s3a"], C["s3b"], [(t, (XO - 1.2, -2.4, 1.35), (XO - 1.3, 1.5, 1.12), 30), (T_SIGNED - 0.4, (XO - 0.8, -2.3, 1.4), (XO - 0.75, 1.9, 1.15), 29), (C["s3b"], (XO - 0.5, -1.5, 1.4), (DESK[0] - 0.1, 2.3, 1.2), 33)],
      [who(BOSS, BO, [(t, P(sl=-20, el=-40, sr=20, er=40)), (T_SIGNED - 0.9, P(sl=-80, el=-70, sr=80, er=70, tilt=6)), (T_SIGNED - 0.3, P(sl=-20, el=-60, sr=40, er=96, lean=8))] + [(T_SIGNED - 0.15 + 0.1 * i, P(sl=-20, el=-60, sr=40 + (8 if i % 2 else -6), er=96, lean=8)) for i in range(8)], [(t, "confused"), (T_SIGNED - 0.9, "side_eye"), (T_SIGNED - 0.3, "look_down")]),
       who(LAWA, LA, [(t, P(sr=70, er=50, lean=4)), (t + 1.4, P(sr=96, er=30, lean=6, tilt=4)), (T_SIGNED, P(sr=40, er=60))], [(t, "happy"), (T_SIGNED, "grin")], blink=(t + 0.9,)),
       who(LAWB, LB, [(t, P(sl=-60, el=-60)), (T_SIGNED, P(sl=-150, el=-20, sr=150, er=20, sq=1.05))], [(t, "sly"), (T_SIGNED, "laugh")])], p3a, fstop=3.2, dip=True)
@@ -333,7 +338,7 @@ shot("a2 no end date?", C["a2"], C["s4a"], [(t, (XO + 0.95, -0.9, 1.05), (HO[0],
      [who(HERO_P, HO, [(t, P(sr=30, er=60)), (t + 0.3, P(sl=-60, el=-60, sr=60, er=60, tilt=8))], "confused", talk=[(A2["start"], A2["end"])])], lambda t, st: office_dress(t), fstop=2.2)
 
 # --- line 4: slices of the map, then two plants become a thousand
-MLA, MLB = (XM - 1.05, 0.2, 0), (XM + 1.0, 0.35, 0)
+MLA, MLB = (XM - 0.72, 0.2, 0), (XM + 0.7, 0.35, 0)
 SL_T = [T_SLICES - 0.5 + 0.42 * i for i in range(6)]
 def p4a(t, st):
     sheds(2); hold(LAWA, "r", st, SCIS, (0.06, -0.05, 0.1), 1.0, (0, R(20 * math.sin(t * 14)), 0))
@@ -344,7 +349,7 @@ def p4a(t, st):
         q.location = arc(a, b, min(1, k), 0.9); q.rotation_euler = (0, k * 5 * (1 if i % 2 else -1), 0); q.scale = (max(0.001, 1 - sm((k - 1) / 0.5)),) * 3
         if k >= 1: SHEDS[2 + i][0].location = SHEDS[2 + i][1]; SHEDS[2 + i][0].scale = (back(min(1, (k - 1) / 0.3)),) * 3
 t = C["s4a"]
-shot("4a slices", C["s4a"], C["s4b"], [(t, (XM - 0.2, -3.6, 1.7), (XM, 1.6, 1.2), 30), (C["s4b"], (XM + 0.2, -3.2, 1.9), (XM, 1.9, 1.3), 30)],
+shot("4a slices", C["s4a"], C["s4b"], [(t, (XM - 0.2, -4.0, 1.5), (XM, 1.6, 1.5), 28), (C["s4b"], (XM + 0.2, -3.7, 1.7), (XM, 1.9, 1.6), 28)],
      [who(LAWA, MLA, [(t, P(sr=70, er=40))] + [(SL_T[i] - 0.1, P(sr=96, er=20, tilt=(5 if i % 2 else -5))) for i in range(6)], [(t, "sly"), (T_SLICES, "grin")], blink=(t + 1.2,)),
       who(LAWB, MLB, [(t, P(sl=-40, el=-60, sr=40, er=60))] + [x for i in range(6) for x in ((SL_T[i] - 0.15, P(sl=-40, el=-70, sr=40, er=70)), (SL_T[i] + 0.1, P(sl=(-150 if i % 2 else -40), el=-20, sr=(40 if i % 2 else 150), er=20, lean=-5)))], [(t, "happy"), (T_SLICES, "laugh")])], p4a, fstop=4, dip=True)
 def t_shed(i):
@@ -371,7 +376,7 @@ shot("5 everywhere", C["s5"], C["s6a"], [(t, (XM - 0.6, -4.3, 2.6), mw(480, 300)
           [(t, "happy"), (T_BEST, "laugh"), (T_WRONG - 0.05, "shock"), (T_WRONG + 0.7, "worried")])], p5, fstop=5.6)
 
 # --- line 6: the fixed syrup price, then sugar
-BR = (TBL[0] + 1.05, 1.35, 0); RA, RB = (XR - 1.9, 1.0, 0), (XR - 2.5, 1.35, 0); JUGP = (TBL[0], TBL[1], TZ + 0.23)
+BR = (TBL[0] + 0.72, 1.35, 0); RA, RB = (XR - 1.0, 1.1, 0), (XR - 1.55, 1.45, 0); JUGP = (TBL[0], TBL[1], TZ + 0.23)
 def store(t, st, pull=0.0):
     JUG.location = (JUGP[0] + 0.05 * pull * math.sin(t * 22), JUGP[1], JUGP[2]); LOCK.location = (JUGP[0] - 0.02, JUGP[1] - 0.03, JUGP[2] - 0.02)
     STRIP_R.location = (JUGP[0] - 0.02, JUGP[1] - 0.26, TZ + 0.004); STRIP_R.rotation_euler = (0, 0, R(180)); STRIP_R.scale = (0.8, 1, 1)
@@ -381,27 +386,27 @@ t = C["s6a"]
 shot("6a fixed", C["s6a"], C["s6b"], [(t, (TBL[0] + 0.1, -0.9, 1.25), (JUGP[0], JUGP[1], JUGP[2] - 0.02), 40), (T_FIXED + 0.5, (TBL[0] + 0.08, -0.5, 1.2), (JUGP[0], JUGP[1], JUGP[2] - 0.02), 46), (C["s6b"], (TBL[0] + 0.08, -0.4, 1.2), (JUGP[0], JUGP[1], JUGP[2] - 0.02), 46)], [],
      lambda t, st: (store(t, st), pop(FIXED, t, T_FIXED, (JUGP[0], JUGP[1] - 0.06, JUGP[2] + 0.36))), fstop=2.8, dip=True)
 t = C["s6b"]
-shot("6b sugar", C["s6b"], C["s6c"], [(t, (XR - 0.4, -1.6, 1.7), (XR - 1.2, 3.0, 1.9), 30), (T_SHOT + 0.8, (XR - 0.6, -1.2, 1.8), (XR - 1.5, 3.0, 2.3), 32), (C["s6c"], (XR - 0.6, -1.1, 1.8), (XR - 1.5, 3.0, 2.35), 32)],
-     [who(BOSS, (XR - 0.4, 1.9, 0), [(t, P(sl=-20, el=-20, sr=20, er=20)), (T_SHOT, P(sl=-150, el=-20, sr=150, er=20, tilt=-8, sq=1.05))], [(t, "neutral"), (T_SHOT - 0.05, "shock")])],
+shot("6b sugar", C["s6b"], C["s6c"], [(t, (XR - 0.7, -2.2, 1.6), (XR - 1.25, 3.0, 1.75), 30), (T_SHOT + 0.8, (XR - 0.8, -1.9, 1.7), (XR - 1.3, 3.0, 1.9), 31), (C["s6c"], (XR - 0.8, -1.8, 1.7), (XR - 1.3, 3.0, 1.92), 31)],
+     [who(BOSS, (XR - 0.75, 1.7, 0), [(t, P(sl=-20, el=-20, sr=20, er=20)), (T_SHOT, P(sl=-150, el=-20, sr=150, er=20, tilt=-8, sq=1.05))], [(t, "neutral"), (T_SHOT - 0.05, "shock")])],
      lambda t, st: store(t, st), fstop=3.2)
 t = C["s6c"]
-shot("6c the pull", C["s6c"], C["s7a"], [(t, (XR - 0.2, -2.6, 1.35), (XR - 0.3, 1.5, 1.05), 30), (T_COURT, (XR - 0.5, -2.2, 1.3), (XR - 0.9, 1.4, 1.05), 30), (C["s7a"], (XR - 0.6, -2.0, 1.3), (XR - 1.1, 1.4, 1.05), 31)],
+shot("6c the pull", C["s6c"], C["s7a"], [(t, (XR - 0.1, -3.3, 1.4), (XR - 0.15, 1.4, 1.08), 28), (T_COURT, (XR - 0.25, -3.0, 1.38), (XR - 0.3, 1.4, 1.08), 28), (C["s7a"], (XR - 0.3, -2.9, 1.38), (XR - 0.35, 1.4, 1.08), 28)],
      [who(BOSS, BR, [(t, P(sl=-96, el=-10, sr=30, er=30, lean=-8))] + [(t + 0.2 + 0.16 * i, P(sl=-96, el=(-10 if i % 2 else -24), sr=30, er=30, lean=(-14 if i % 2 else -6), sq=(0.97 if i % 2 else 1.02))) for i in range(12)], [(t, "worried"), (T_COURT, "shock")]),
       who(LAWA, RA, [(t, P(**ARMS_X)), (T_COURT - 0.2, P(sl=42, el=96, sr=110, er=10, tilt=4))], [(t, "side_eye"), (T_COURT - 0.2, "sly")]),
       who(LAWB, RB, P(**ARMS_X), [(t, "neutral"), (T_COURT, "grin")])],
      lambda t, st: store(t, st, 1.0), fstop=3.2)
 
 # --- line 7: the judge finds no exit
-JG = (BEN[0] - 0.5, BEN[1] + 0.75, 1.3); KB = (XC - 1.5, 0.9, 0); KA, KL = (XC + 1.35, 0.95, 0), (XC + 2.0, 1.25, 0); HK = (XC - 0.4, -0.6, 0)
+JG = (BEN[0] - 0.5, BEN[1] + 0.75, 1.3); KB = (XC - 1.15, 0.9, 0); KA, KL = (XC + 0.95, 0.95, 0), (XC + 1.5, 1.3, 0); HK = (XC - 0.4, -0.6, 0)
 def court(t, st, t_roll, gavel=True):
     k = sm((t - t_roll) / 1.6)
     if t >= t_roll - 0.3:
         DROP.location = (BEN[0] + 0.25, BEN[1] - 0.47, BZ / 2 + 0.04); STRIP_C.location = (BEN[0] + 0.25, BEN[1] - 0.5 - 9.5 * k, 0.012)
     if gavel and "judge" in st:
         hit = max(0, 1 - abs(t - T_PERM) / 0.14); hold(JUDGE, "r", st, GAVEL, (0.12, -0.06, 0.12), 1.0, (0, R(-50 + 70 * hit), 0))
-    if t >= T_PERM: pop(PERM, t, T_PERM, (BEN[0] - 0.55, BEN[1] - 0.5, 0.95), size=1.0)
+    if t >= T_PERM: pop(PERM, t, T_PERM, (BEN[0] - 0.6, BEN[1] - 0.5, 1.0), size=0.9)
 t = C["s7a"]
-shot("7a the judge reads", C["s7a"], C["s7b"], [(t, (XC + 0.3, -3.6, 1.3), (XC, 2.6, 1.9), 28), (T_READ + 0.6, (XC + 0.4, -3.0, 0.7), (XC + 0.2, 2.4, 1.7), 26), (T_EXIT, (XC + 0.5, -2.6, 0.5), (XC + 0.2, 2.4, 1.6), 24), (T_PERM + 0.2, (XC - 0.2, -2.2, 1.5), (XC - 0.2, 2.5, 1.7), 30), (C["s7b"], (XC - 0.2, -2.0, 1.5), (XC - 0.2, 2.5, 1.72), 30)],
+shot("7a the judge reads", C["s7a"], C["s7b"], [(t, (XC + 0.2, -4.4, 1.5), (XC, 2.6, 1.9), 28), (T_READ + 0.6, (XC + 0.4, -3.0, 0.7), (XC + 0.2, 2.4, 1.7), 26), (T_EXIT, (XC + 0.5, -2.6, 0.5), (XC + 0.2, 2.4, 1.6), 24), (T_PERM + 0.2, (XC + 0.1, -2.2, 1.6), (XC - 0.1, 2.5, 1.75), 30), (C["s7b"], (XC + 0.1, -2.0, 1.6), (XC - 0.1, 2.5, 1.77), 30)],
      [who(JUDGE, JG, [(t, P(sl=-30, el=-70, sr=30, er=70, lean=6)), (T_PERM - 0.25, P(sl=-30, el=-70, sr=150, er=10, tilt=-4)), (T_PERM, P(sl=-30, el=-70, sr=70, er=30, lean=10)), (T_PERM + 0.5, P(sl=-30, el=-70, sr=40, er=60))], [(t, "look_down"), (T_EXIT - 0.2, "side_eye"), (T_PERM - 0.2, "neutral")], blink=(t + 1.1,)),
       who(BOSS, KB, [(t, P(sl=-20, el=-40, sr=20, er=40)), (T_PERM, P(sl=-150, el=-20, sr=150, er=20, sq=0.94, tilt=-8))], [(t, "worried"), (T_PERM, "shock")]),
       who(LAWA, KA, P(**ARMS_X), [(t, "sly"), (T_PERM, "grin")]), who(LAWB, KL, [(t, P(**ARMS_X)), (T_PERM + 0.1, P(sl=-150, el=-20, sr=150, er=20, sq=1.05))], [(t, "happy"), (T_PERM, "laugh")])],
@@ -433,21 +438,23 @@ shot("8b twelve billion", C["s8b"], C["s9a"], [(t, (XM + 0.3, -3.2, 2.5), mw(540
      [who(BOSS, GIANT, [(t, P(sl=-60, el=-90, sr=60, er=90)), (T_BIGGEST, P(sl=-150, el=-20, sr=150, er=20, lean=4)), (T_TWELVE, P(sl=-70, el=-100, sr=70, er=100, tilt=-8, sq=0.95))], [(t, "worried"), (T_TWELVE - 0.05, "shock")])], p8, fstop=5.6)
 
 # --- line 9: the dollar is still there; outside, the truck is somebody else's
-HW = (XO + 1.0, 2.55, 0)
+HW = (XO + 1.15, 2.5, 0)
 def p9(t, st, truck=True):
     office_dress(t); STRIP_O.location = (PG_HOME[0], PG_HOME[1] - 0.24, DZ + 0.035); STRIP_O.rotation_euler = (0, 0, R(180)); STRIP_O.scale = (1, 1, 1)
-    if truck: k = (t - (T_TRUCK - 0.5)) / 3.6; TRUCK.location = (WIN[0] + 3.6 - 5.4 * sm(k), 5.0, 1.42 + 2.2 * 520 / 900 / 2 + 0.01 * math.sin(t * 30)); TRUCK.scale = (-1, 1, 1)
+    if truck:                                                    # it rolls in, is square in the pane on "door", then creeps on
+        k = sm((t - (T_TRUCK - 0.3)) / max(0.4, T_DOOR - 0.25 - (T_TRUCK - 0.3)))
+        TRUCK.location = (WIN[0] + 3.5 - 3.3 * k - 0.12 * max(0, t - T_DOOR), 5.0, 1.42 + 2.2 * 520 / 900 / 2 + 0.008 * math.sin(t * 30)); TRUCK.scale = (-1, 1, 1)
 t = C["s9a"]
 shot("9a forever was", C["s9a"], C["s9b"], [(t, (XO + 0.9, 0.3, 1.1), (BILL_HOME[0], DESK[1], 1.0), 44), (T_FOREVER, (XO + 0.3, -0.9, 1.5), (DESK[0], DESK[1] - 0.6, 0.7), 30), (C["s9b"], (XO + 0.25, -1.3, 1.6), (DESK[0], DESK[1] - 0.9, 0.6), 28)], [],
      lambda t, st: p9(t, st, False), fstop=3.2, dip=True)
 t = C["s9b"]
-shot("9b the truck", C["s9b"], C["s9c"], [(t, (XO + 1.3, -0.6, 1.6), (WIN[0] - 0.3, 3.3, 1.95), 30), (T_DOOR, (XO + 1.9, 0.8, 1.9), (WIN[0], 5.0, 2.05), 40), (C["s9c"], (XO + 1.95, 1.0, 1.9), (WIN[0], 5.0, 2.05), 42)],
+shot("9b the truck", C["s9b"], C["s9c"], [(t, (XO + 1.7, -0.5, 1.5), (XO + 1.7, 3.0, 1.55), 32), (T_DOOR - 0.2, (XO + 2.1, 1.1, 1.95), (WIN[0] + 0.15, 5.0, 2.0), 44), (C["s9c"], (XO + 2.12, 1.25, 1.95), (WIN[0] + 0.1, 5.0, 2.0), 46)],
      [who(HERO_P, HW, [(t, P(sr=20, er=30)), (T_TRUCK, P(sr=120, er=20, tilt=6))], [(t, "neutral"), (T_TRUCK, "side_eye"), (T_DOOR, "confused")])], lambda t, st: p9(t, st), fstop=5.6)
 t = C["s9c"]
 shot("9c somebody else's", C["s9c"], C["a4"], [(t, (XO + 0.85, 0.2, 1.12), (BILL_HOME[0], DESK[1], 1.0), 44), (C["a4"], (XO + 0.82, 0.4, 1.1), (BILL_HOME[0], DESK[1], 1.0), 50)], [],
      lambda t, st: p9(t, st), fstop=2.4)
 t = C["a4"]
-shot("a4 it is", C["a4"], DUR + 1, [(t, (XO + 0.6, -0.4, 1.3), (XO + 0.9, 2.3, 1.1), 32), (DUR, (XO + 0.62, -0.1, 1.28), (XO + 0.88, 2.3, 1.1), 34)],
+shot("a4 it is", C["a4"], DUR + 1, [(t, (XO + 0.9, -0.3, 1.2), (XO + 1.05, 2.3, 1.08), 34), (DUR, (XO + 0.92, 0.0, 1.18), (XO + 1.05, 2.3, 1.08), 36)],
      [who(HERO_P, HW, [(t, P(sr=120, er=20, tilt=6)), (t + 0.3, P(sl=-40, el=-70, sr=40, er=70, tilt=-6))], [(t, "confused"), (A4["end"], "happy")], talk=[(A4["start"], A4["end"])])], lambda t, st: p9(t, st), fstop=2.8)
 
 # ------------------------------------------------------------------ apply one time

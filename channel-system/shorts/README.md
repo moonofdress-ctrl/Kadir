@@ -44,3 +44,24 @@ Both finished Shorts are single Blender scripts where every frame is a function 
   Before publishing, open a source for the one-dollar price (script.md, Check before you publish).
 - State: credit card Short uploaded by the user on 30 Nov; Netflix Short had a last polish pass the same day
   (city insert at line 6, close-up in aside 3, wider tower insert).
+
+## Lessons from the Coca-Cola Short (30 Nov 2026; copy into the skill's SKILL.md on the PC that has it)
+
+Each of these cost a render round. The first still sheet of a new film had every one of them.
+
+- **A box that moves is made at the origin.** `box()` without a parent bakes its place into the mesh, so a later
+  `o.location = ...` puts it somewhere else and it silently vanishes. Make it at `(0, 0, 0)` (or give it a parent) and move it per frame.
+- **Paper is not lit by its own picture.** A near-white texture (a page, a scroll, a label) with `img_mat(..., emit=0.4)` burns out
+  to plain white under the key light. Use `emit` about 0.08 for paper and keep the set's key under about 200 W near it.
+- **The frame is narrow.** At a 30 mm lens the picture is about two thirds as wide as the camera is far. Two people side by side
+  need the camera 4 m back or the people within 1.4 m of each other; three need a 28 mm lens and 4.5 m. Place the cast for the
+  frame first, then the furniture.
+- **Someone behind a counter or a bench stands on a hidden step**, high enough that the chest clears the top; otherwise only a
+  hat shows.
+- **Nothing crosses what must be read.** A window that something is seen through has no bars in the middle; a number or a word
+  is not placed over a face or a busy map.
+- **The top half of a wide shot is never one flat colour.** Give the set a wall with a rail and lamps hanging in the frame.
+- **An action is not started on the last word of a line.** The next line's shot begins about half a second later, so it is cut
+  off. Start it one or two words earlier and let it land on the word.
+- **Words are looked up with alternatives.** Whisper writes numbers its own way ("$1", "12", "1,000"): `wm(line, "twelve", "12")`.
+- **Check stills are named by words, not seconds** (`film3d/check.py`), so the same check works on the draft timeline and the real one.
