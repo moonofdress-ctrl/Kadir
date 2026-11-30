@@ -1,0 +1,635 @@
+{
+ "title": "How Netflix Really Makes Money",
+ "voice": "audio/voice_sterling.wav",
+ "pace": {
+  "speed": 1.08,
+  "max_gap": 0.3
+ },
+ "bed": "room",
+ "caption_fix": {
+  "It's real": "Its real"
+ },
+ "shots": [
+  {
+   "at": 1,
+   "set": "tv",
+   "cam": "push_in",
+   "focus": "set",
+   "screen": [
+    {
+     "text": "$17 BILLION\nA YEAR ON SHOWS",
+     "at": "+0.05"
+    }
+   ],
+   "accents": [
+    {
+     "at": "billion",
+     "type": "punch",
+     "amount": 0.12
+    }
+   ],
+   "words": []
+  },
+  {
+   "at": "1:never",
+   "set": "sofa",
+   "cam": "arc_right",
+   "char": {
+    "who": "viewer",
+    "pose": "v_idle",
+    "face": "side_eye"
+   },
+   "words": [
+    {
+     "text": "NEVER SELLS\nYOU ONE",
+     "at": "+0.15",
+     "pos": "top"
+    }
+   ]
+  },
+  {
+   "at": "1:So",
+   "set": "sofa",
+   "cam": "push_close",
+   "char": {
+    "who": "viewer",
+    "pose": "v_shrug",
+    "face": "confused",
+    "talk": true
+   },
+   "words": [
+    {
+     "text": "SO HOW?",
+     "at": "+0.25",
+     "pos": "top",
+     "color": "gold",
+     "size": 0.3
+    }
+   ],
+   "accents": [
+    {
+     "at": "money",
+     "type": "punch"
+    }
+   ]
+  },
+  {
+   "at": 2,
+   "set": "table",
+   "cam": "drop",
+   "focus": 2.35,
+   "props": [
+    {
+     "name": "bill",
+     "png": "monthly_bill.png",
+     "at": "monthly",
+     "anim": "drop",
+     "h": 0.9,
+     "z": -0.5,
+     "sfx": "paper",
+     "gain": -10,
+     "len": 0.6
+    }
+   ],
+   "words": [
+    {
+     "text": "THE REAL\nPRODUCT",
+     "at": "real",
+     "pos": "top",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "at": "2:More",
+   "set": "sofa",
+   "cam": "pan_right",
+   "char": {
+    "who": "viewer",
+    "pose": "v_point",
+    "face": "neutral",
+    "x": -0.32
+   },
+   "acts": [
+    {
+     "at": "325",
+     "face": "shock"
+    }
+   ],
+   "words": [
+    {
+     "text": "325M+\nACCOUNTS",
+     "at": "325",
+     "pos": "top",
+     "color": "gold",
+     "size": 0.28
+    }
+   ],
+   "accents": [
+    {
+     "at": "325",
+     "type": "shake",
+     "amount": 0.02
+    }
+   ]
+  },
+  {
+   "at": "2:every",
+   "set": "tv",
+   "cam": "push_slow",
+   "focus": "set",
+   "steps": [
+    {
+     "texts": [
+      "JAN  PAID",
+      "FEB  PAID",
+      "MAR  PAID"
+     ],
+     "at": "every",
+     "until": "+9",
+     "pos": "screen",
+     "size": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "words": []
+  },
+  {
+   "at": 3,
+   "set": "sofa",
+   "cam": "crash_in",
+   "char": {
+    "who": "viewer",
+    "pose": "v_idle",
+    "face": "sly"
+   },
+   "words": []
+  },
+  {
+   "at": "3:movie",
+   "set": "table",
+   "cam": "pan_left",
+   "focus": 2.3,
+   "words": [
+    {
+     "text": "MOVIE:\nPAID ONCE",
+     "at": "+0.1",
+     "pos": "upper"
+    }
+   ]
+  },
+  {
+   "at": "3:subscription",
+   "set": "table",
+   "cam": "pan_right",
+   "focus": 2.3,
+   "words": [
+    {
+     "text": "SUBSCRIPTION:\nEVERY MONTH",
+     "at": "subscription",
+     "pos": "upper",
+     "color": "gold"
+    }
+   ],
+   "props": [
+    {
+     "name": "money",
+     "png": "money_stack.png",
+     "at": "again",
+     "anim": "drop",
+     "h": 0.6,
+     "z": -0.6,
+     "x": 0.1,
+     "sfx": "cash",
+     "gain": -16,
+     "len": 0.8
+    }
+   ],
+   "accents": [
+    {
+     "at": "again#2",
+     "type": "punch",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "at": "3:until",
+   "set": "table",
+   "cam": "crash_in",
+   "focus": 2.3,
+   "props": [
+    {
+     "name": "cancel",
+     "png": "cancel_button.png",
+     "at": "cancel",
+     "h": 0.6,
+     "z": -0.1
+    }
+   ],
+   "words": [
+    {
+     "text": "ONE BUTTON",
+     "at": "+0.2",
+     "pos": "top",
+     "color": "red"
+    }
+   ],
+   "accents": [
+    {
+     "at": "cancel",
+     "type": "shake",
+     "amount": 0.03
+    }
+   ],
+   "acts": [
+    {
+     "at": "cancel",
+     "flash": true
+    }
+   ]
+  },
+  {
+   "at": 4,
+   "set": "sofa",
+   "cam": {
+    "move": "drift",
+    "x": -0.1
+   },
+   "char": {
+    "who": "viewer",
+    "pose": "v_idle",
+    "face": "neutral"
+   },
+   "words": [
+    {
+     "text": "EVERY SHOW,\nONE JOB",
+     "at": "+0.2",
+     "pos": "top"
+    }
+   ]
+  },
+  {
+   "at": "4:Give",
+   "set": "sofa",
+   "cam": "push_close",
+   "char": {
+    "who": "viewer",
+    "pose": "v_idle",
+    "face": "happy"
+   },
+   "acts": [
+    {
+     "at": "stay",
+     "face": "grin"
+    }
+   ],
+   "words": [
+    {
+     "text": "STAY ONE\nMORE MONTH",
+     "at": "stay",
+     "pos": "bottom",
+     "color": "gold",
+     "size": 0.22,
+     "fitw": 0.62
+    }
+   ]
+  },
+  {
+   "at": 5,
+   "set": "tv",
+   "cam": "push_in",
+   "focus": "set",
+   "screen": [
+    {
+     "text": "BUILT TO\nBE BINGED",
+     "at": "built"
+    }
+   ],
+   "words": []
+  },
+  {
+   "at": "5:cliffhangers",
+   "set": "sofa",
+   "cam": "arc_left",
+   "char": {
+    "who": "viewer",
+    "pose": "v_idle",
+    "face": "worried"
+   },
+   "words": [
+    {
+     "text": "CLIFFHANGERS",
+     "at": "+0.1",
+     "until": "autoplay",
+     "pos": "top"
+    },
+    {
+     "text": "AUTOPLAY",
+     "at": "autoplay",
+     "pos": "top",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "at": "5:episode",
+   "set": "tv",
+   "cam": "crash_in",
+   "focus": "set",
+   "steps": [
+    {
+     "texts": [
+      "NEXT EPISODE\nIN 3",
+      "NEXT EPISODE\nIN 2",
+      "NEXT EPISODE\nIN 1"
+     ],
+     "at": "+0.1",
+     "until": "end",
+     "pos": "screen",
+     "size": 0.42
+    }
+   ],
+   "words": []
+  },
+  {
+   "at": 6,
+   "set": "hall",
+   "cam": "pan_right",
+   "char": {
+    "who": "friend",
+    "pose": "f_wave",
+    "face": "grin"
+   },
+   "words": [
+    {
+     "text": "SAME ACCOUNTS,\nMORE MONEY",
+     "at": "same",
+     "pos": "lower",
+     "color": "gold",
+     "size": 0.21
+    }
+   ]
+  },
+  {
+   "at": "6:cracked",
+   "set": "hall",
+   "cam": {
+    "move": "push_in",
+    "z": 0.25
+   },
+   "char": {
+    "who": "friend",
+    "pose": "f_note",
+    "face": "sly"
+   },
+   "acts": [
+    {
+     "at": "passwords",
+     "face": "shock"
+    }
+   ],
+   "words": [
+    {
+     "text": "PASSWORD\nSHARING: OFF",
+     "at": "+0.1",
+     "pos": "lower",
+     "color": "red",
+     "size": 0.21
+    }
+   ],
+   "accents": [
+    {
+     "at": "cracked",
+     "type": "shake",
+     "amount": 0.025
+    }
+   ]
+  },
+  {
+   "at": "6:turning",
+   "set": "hall",
+   "cam": "pull_out",
+   "char": {
+    "who": "friend",
+    "pose": "f_shrug",
+    "face": "worried"
+   },
+   "words": [
+    {
+     "text": "NOW A PAYING\nMEMBER",
+     "at": "+0.2",
+     "pos": "lower",
+     "color": "gold",
+     "size": 0.21
+    }
+   ]
+  },
+  {
+   "at": 7,
+   "set": "tv",
+   "cam": "push_in",
+   "focus": "set",
+   "screen": [
+    {
+     "text": "CHEAPER PLAN\n+ ADS",
+     "at": "cheaper"
+    }
+   ],
+   "words": []
+  },
+  {
+   "at": "7:those",
+   "set": "tv",
+   "cam": "crash_in",
+   "focus": "set",
+   "screen_on": true,
+   "props": [
+    {
+     "name": "ad",
+     "png": "ad_card.png",
+     "on": "screen",
+     "screen_px": [
+      540,
+      720
+     ],
+     "at": "+0.1",
+     "h": 1.2
+    }
+   ],
+   "screen": [
+    {
+     "text": "ADS: $1.5 BILLION",
+     "at": "$1",
+     "size": 0.36,
+     "dz": -0.8
+    }
+   ],
+   "accents": [
+    {
+     "at": "billion",
+     "type": "punch",
+     "amount": 0.1
+    }
+   ],
+   "words": []
+  },
+  {
+   "at": 8,
+   "set": "wide",
+   "cam": "pull_out",
+   "focus": "set",
+   "words": [
+    {
+     "text": "PUT IT\nTOGETHER",
+     "at": "+0.1",
+     "pos": "upper",
+     "d": 2.6
+    }
+   ]
+  },
+  {
+   "at": "8:made",
+   "set": "table",
+   "cam": "crash_in",
+   "focus": 2.35,
+   "props": [
+    {
+     "name": "money",
+     "png": "money_stack.png",
+     "at": "$45",
+     "anim": "drop",
+     "h": 0.75,
+     "z": -0.3,
+     "x": -0.15,
+     "sfx": "cash",
+     "gain": -11,
+     "len": 2.0
+    }
+   ],
+   "words": [
+    {
+     "text": "$45 BILLION\nIN 2025",
+     "at": "$45",
+     "pos": "top",
+     "color": "gold",
+     "size": 0.27
+    }
+   ],
+   "accents": [
+    {
+     "at": "$45",
+     "type": "punch"
+    }
+   ]
+  },
+  {
+   "at": "8:Almost",
+   "set": "table",
+   "cam": "pan_left",
+   "focus": 2.4,
+   "props": [
+    {
+     "name": "bill",
+     "png": "monthly_bill.png",
+     "at": "monthly",
+     "anim": "slide_left",
+     "h": 0.95,
+     "x": 0.2,
+     "z": -0.25,
+     "sfx": "paper",
+     "gain": -11,
+     "len": 0.6
+    }
+   ],
+   "words": [
+    {
+     "text": "ALMOST ALL\nOF IT",
+     "at": "almost",
+     "pos": "top"
+    }
+   ]
+  },
+  {
+   "at": 9,
+   "set": "sofa",
+   "cam": "push_close",
+   "char": {
+    "who": "viewer",
+    "pose": "v_remote",
+    "face": "side_eye"
+   },
+   "acts": [
+    {
+     "at": "cancel",
+     "face": "worried"
+    }
+   ],
+   "words": []
+  },
+  {
+   "at": "9:and",
+   "set": "tv",
+   "cam": "crash_in",
+   "focus": "set",
+   "screen": [
+    {
+     "text": "NEXT EPISODE\nSTARTING...",
+     "at": "+0.1"
+    }
+   ],
+   "accents": [
+    {
+     "at": "playing",
+     "type": "shake",
+     "amount": 0.015,
+     "sfx": "beep",
+     "gain": -16,
+     "len": 0.25
+    }
+   ],
+   "words": []
+  },
+  {
+   "at": "9:playing",
+   "set": "sofa",
+   "cam": "push_close",
+   "char": {
+    "who": "viewer",
+    "pose": "v_wow",
+    "face": "shock"
+   },
+   "acts": [
+    {
+     "at": "luck",
+     "face": "laugh"
+    }
+   ],
+   "words": [
+    {
+     "text": "NOT LUCK",
+     "at": "+0.1",
+     "pos": "top",
+     "color": "red",
+     "size": 0.3
+    }
+   ]
+  },
+  {
+   "at": "9:business",
+   "set": "wide",
+   "cam": "pull_out",
+   "focus": "set",
+   "words": [
+    {
+     "text": "THE BUSINESS\nMODEL",
+     "at": "+0.05",
+     "pos": "upper",
+     "color": "gold",
+     "d": 2.5,
+     "fitw": 5
+    }
+   ]
+  }
+ ]
+}

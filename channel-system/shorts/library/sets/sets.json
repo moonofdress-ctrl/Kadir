@@ -1,0 +1,121 @@
+{
+ "sofa": {
+  "png": "sofa.png",
+  "accent": [
+   1.0,
+   0.22,
+   0.2
+  ],
+  "about": "cosy living room at night, orange sofa; seat a viewer in front"
+ },
+ "tv": {
+  "png": "tv.png",
+  "accent": [
+   1.0,
+   0.22,
+   0.2
+  ],
+  "screen": [
+   167,
+   573,
+   913,
+   997
+  ],
+  "screen_color": [
+   0.72,
+   0.05,
+   0.06
+  ],
+  "about": "wall TV front on; words and props can go on the screen"
+ },
+ "table": {
+  "png": "table.png",
+  "accent": [
+   1.0,
+   0.22,
+   0.2
+  ],
+  "about": "coffee table close-up; props and big words"
+ },
+ "hall": {
+  "png": "hall.png",
+  "accent": [
+   1.0,
+   0.6,
+   0.35
+  ],
+  "about": "apartment hallway, open front door; a standing visitor"
+ },
+ "wide": {
+  "png": "wide.png",
+  "accent": [
+   1.0,
+   0.22,
+   0.2
+  ],
+  "about": "wide living room, sofa and glowing TV; establishing or ending shot"
+ },
+ "bank": {
+  "png": "bank.png",
+  "accent": [
+   1,
+   0.75,
+   0.45
+  ],
+  "about": "grand bank hall, teller counter"
+ },
+ "boardroom": {
+  "png": "boardroom.png",
+  "accent": [
+   0.9,
+   0.8,
+   0.7
+  ],
+  "about": "empty boardroom, long table, blank screen"
+ },
+ "office": {
+  "png": "office.png",
+  "accent": [
+   1,
+   0.6,
+   0.35
+  ],
+  "about": "corporate office at dusk, skyline"
+ },
+ "store": {
+  "png": "store.png",
+  "accent": [
+   1,
+   0.9,
+   0.7
+  ],
+  "about": "supermarket aisle"
+ },
+ "street": {
+  "png": "street.png",
+  "accent": [
+   1,
+   0.65,
+   0.35
+  ],
+  "about": "city street at golden hour"
+ },
+ "trading": {
+  "png": "trading.png",
+  "accent": [
+   0.3,
+   0.6,
+   1
+  ],
+  "about": "wall of stock-chart screens, blue glow"
+ },
+ "vault": {
+  "png": "vault.png",
+  "accent": [
+   1,
+   0.8,
+   0.4
+  ],
+  "about": "open bank vault, gold and cash"
+ }
+}

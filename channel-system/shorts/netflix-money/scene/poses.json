@@ -1,0 +1,74 @@
+{
+ "f_idle.png": {
+  "neck_x": 626.5,
+  "neck_y": 79,
+  "neck_w": 149,
+  "torso_w": 515,
+  "content_h": 1152,
+  "size": 1254
+ },
+ "f_note.png": {
+  "neck_x": 627.0,
+  "neck_y": 79,
+  "neck_w": 142,
+  "torso_w": 520,
+  "content_h": 1154,
+  "size": 1254
+ },
+ "f_shrug.png": {
+  "neck_x": 627.0,
+  "neck_y": 79,
+  "neck_w": 144,
+  "torso_w": 339,
+  "content_h": 1153,
+  "size": 1254
+ },
+ "f_wave.png": {
+  "neck_x": 626.5,
+  "neck_y": 80,
+  "neck_w": 147,
+  "torso_w": 427,
+  "content_h": 1152,
+  "size": 1254
+ },
+ "v_idle.png": {
+  "neck_x": 626.5,
+  "neck_y": 204,
+  "neck_w": 129,
+  "torso_w": 651,
+  "content_h": 1049,
+  "size": 1254
+ },
+ "v_point.png": {
+  "neck_x": 627.0,
+  "neck_y": 203,
+  "neck_w": 130,
+  "torso_w": 739,
+  "content_h": 1050,
+  "size": 1254
+ },
+ "v_remote.png": {
+  "neck_x": 627.0,
+  "neck_y": 204,
+  "neck_w": 130,
+  "torso_w": 648,
+  "content_h": 1049,
+  "size": 1254
+ },
+ "v_shrug.png": {
+  "neck_x": 626.5,
+  "neck_y": 204,
+  "neck_w": 129,
+  "torso_w": 945,
+  "content_h": 1049,
+  "size": 1254
+ },
+ "v_wow.png": {
+  "neck_x": 626.5,
+  "neck_y": 204,
+  "neck_w": 129,
+  "torso_w": 793,
+  "content_h": 1049,
+  "size": 1254
+ }
+}

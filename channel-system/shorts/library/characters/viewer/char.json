@@ -1,0 +1,278 @@
+{
+ "name": "viewer",
+ "look": "blue hoodie, black headphones round the neck, chestnut hair, grey sweatpants",
+ "kind": "seated",
+ "neck_w": 0.16,
+ "neck_z": 1.2,
+ "head_w": 0.8,
+ "place": {
+  "x": 0.0,
+  "d": 2.6,
+  "z": -0.15
+ },
+ "poses": {
+  "v_arms_crossed": {
+   "neck_x": 626.5,
+   "neck_y": 204,
+   "neck_w": 129,
+   "size": 1254,
+   "bottom": 1253
+  },
+  "v_card": {
+   "neck_x": 626.5,
+   "neck_y": 204,
+   "neck_w": 129,
+   "size": 1254,
+   "bottom": 1253
+  },
+  "v_cash": {
+   "neck_x": 626.5,
+   "neck_y": 204,
+   "neck_w": 129,
+   "size": 1254,
+   "bottom": 1253
+  },
+  "v_count": {
+   "neck_x": 626.5,
+   "neck_y": 204,
+   "neck_w": 129,
+   "size": 1254,
+   "bottom": 1253
+  },
+  "v_facepalm_arm": {
+   "neck_x": 626.5,
+   "neck_y": 204,
+   "neck_w": 129,
+   "size": 1254,
+   "bottom": 1253
+  },
+  "v_fist": {
+   "neck_x": 626.5,
+   "neck_y": 204,
+   "neck_w": 129,
+   "size": 1254,
+   "bottom": 1253
+  },
+  "v_idle": {
+   "neck_x": 626.5,
+   "neck_y": 204,
+   "neck_w": 129,
+   "size": 1254,
+   "bottom": 1253
+  },
+  "v_phone": {
+   "neck_x": 626.5,
+   "neck_y": 204,
+   "neck_w": 129,
+   "size": 1254,
+   "bottom": 1253
+  },
+  "v_point": {
+   "neck_x": 627.0,
+   "neck_y": 206,
+   "neck_w": 130,
+   "size": 1254,
+   "bottom": 1253
+  },
+  "v_point_left": {
+   "neck_x": 626.5,
+   "neck_y": 204,
+   "neck_w": 129,
+   "size": 1254,
+   "bottom": 1253
+  },
+  "v_present": {
+   "neck_x": 626.5,
+   "neck_y": 204,
+   "neck_w": 129,
+   "size": 1254,
+   "bottom": 1253
+  },
+  "v_remote": {
+   "neck_x": 627.0,
+   "neck_y": 204,
+   "neck_w": 130,
+   "size": 1254,
+   "bottom": 1253
+  },
+  "v_shrug": {
+   "neck_x": 626.5,
+   "neck_y": 204,
+   "neck_w": 129,
+   "size": 1254,
+   "bottom": 1253
+  },
+  "v_think": {
+   "neck_x": 626.5,
+   "neck_y": 205,
+   "neck_w": 129,
+   "size": 1254,
+   "bottom": 1253
+  },
+  "v_wow": {
+   "neck_x": 626.5,
+   "neck_y": 204,
+   "neck_w": 129,
+   "size": 1254,
+   "bottom": 1253
+  }
+ },
+ "faces": {
+  "angry": {
+   "bbox": [
+    99,
+    19,
+    1166,
+    1168
+   ],
+   "head_x0": 99,
+   "head_x1": 1158,
+   "chin": 1168,
+   "size": 1254
+  },
+  "blink": {
+   "bbox": [
+    99,
+    19,
+    1166,
+    1168
+   ],
+   "head_x0": 99,
+   "head_x1": 1158,
+   "chin": 1168,
+   "size": 1254
+  },
+  "confused": {
+   "bbox": [
+    99,
+    19,
+    1166,
+    1168
+   ],
+   "head_x0": 99,
+   "head_x1": 1158,
+   "chin": 1168,
+   "size": 1254
+  },
+  "grin": {
+   "bbox": [
+    99,
+    19,
+    1166,
+    1168
+   ],
+   "head_x0": 99,
+   "head_x1": 1158,
+   "chin": 1168,
+   "size": 1254
+  },
+  "happy": {
+   "bbox": [
+    99,
+    19,
+    1166,
+    1168
+   ],
+   "head_x0": 99,
+   "head_x1": 1158,
+   "chin": 1168,
+   "size": 1254
+  },
+  "laugh": {
+   "bbox": [
+    99,
+    19,
+    1166,
+    1168
+   ],
+   "head_x0": 99,
+   "head_x1": 1158,
+   "chin": 1168,
+   "size": 1254
+  },
+  "neutral": {
+   "bbox": [
+    99,
+    19,
+    1166,
+    1168
+   ],
+   "head_x0": 99,
+   "head_x1": 1158,
+   "chin": 1168,
+   "size": 1254
+  },
+  "shock": {
+   "bbox": [
+    99,
+    19,
+    1166,
+    1168
+   ],
+   "head_x0": 99,
+   "head_x1": 1158,
+   "chin": 1168,
+   "size": 1254
+  },
+  "side_eye": {
+   "bbox": [
+    99,
+    19,
+    1166,
+    1168
+   ],
+   "head_x0": 99,
+   "head_x1": 1158,
+   "chin": 1168,
+   "size": 1254
+  },
+  "sly": {
+   "bbox": [
+    99,
+    19,
+    1166,
+    1168
+   ],
+   "head_x0": 99,
+   "head_x1": 1158,
+   "chin": 1168,
+   "size": 1254
+  },
+  "talk_a": {
+   "bbox": [
+    99,
+    19,
+    1166,
+    1168
+   ],
+   "head_x0": 99,
+   "head_x1": 1158,
+   "chin": 1168,
+   "size": 1254
+  },
+  "talk_b": {
+   "bbox": [
+    99,
+    19,
+    1166,
+    1168
+   ],
+   "head_x0": 99,
+   "head_x1": 1158,
+   "chin": 1168,
+   "size": 1254
+  },
+  "worried": {
+   "bbox": [
+    99,
+    19,
+    1166,
+    1168
+   ],
+   "head_x0": 99,
+   "head_x1": 1158,
+   "chin": 1168,
+   "size": 1254
+  }
+ }
+}

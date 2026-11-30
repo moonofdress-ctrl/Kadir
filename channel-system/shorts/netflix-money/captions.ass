@@ -1,0 +1,77 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial Black,96,&H00FFFFFF,&H00FFFFFF,&H00201010,&H64000000,1,0,0,0,100,100,0,0,1,7,3,2,70,70,520,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.52,Cap,,0,0,0,,NETFLIX SPENDS ABOUT
+Dialogue: 0,0:00:01.52,0:00:03.08,Cap,,0,0,0,,$17 BILLION A
+Dialogue: 0,0:00:03.08,0:00:03.82,Cap,,0,0,0,,YEAR ON SHOWS
+Dialogue: 0,0:00:03.82,0:00:05.06,Cap,,0,0,0,,AND NEVER SELLS
+Dialogue: 0,0:00:05.06,0:00:05.64,Cap,,0,0,0,,YOU A SINGLE
+Dialogue: 0,0:00:05.64,0:00:06.25,Cap,,0,0,0,,ONE.
+Dialogue: 0,0:00:06.42,0:00:06.92,Cap,,0,0,0,,SO HOW DOES
+Dialogue: 0,0:00:06.92,0:00:07.85,Cap,,0,0,0,,IT MAKE MONEY?
+Dialogue: 0,0:00:08.24,0:00:08.84,Cap,,0,0,0,,IT'S REAL PRODUCT
+Dialogue: 0,0:00:08.84,0:00:09.34,Cap,,0,0,0,,IS A MONTHLY
+Dialogue: 0,0:00:09.34,0:00:10.17,Cap,,0,0,0,,BILL.
+Dialogue: 0,0:00:10.30,0:00:10.82,Cap,,0,0,0,,MORE THAN 325
+Dialogue: 0,0:00:10.82,0:00:12.78,Cap,,0,0,0,,MILLION ACCOUNTS PAY
+Dialogue: 0,0:00:12.78,0:00:13.68,Cap,,0,0,0,,IT EVERY SINGLE
+Dialogue: 0,0:00:13.68,0:00:14.47,Cap,,0,0,0,,MONTH.
+Dialogue: 0,0:00:14.72,0:00:15.55,Cap,,0,0,0,,HERE'S THE TRICK.
+Dialogue: 0,0:00:15.98,0:00:16.52,Cap,,0,0,0,,A MOVIE EARNS
+Dialogue: 0,0:00:16.52,0:00:17.25,Cap,,0,0,0,,ONCE.
+Dialogue: 0,0:00:17.72,0:00:18.58,Cap,,0,0,0,,A SUBSCRIPTION EARNS
+Dialogue: 0,0:00:18.58,0:00:19.46,Cap,,0,0,0,,AGAIN AND AGAIN
+Dialogue: 0,0:00:19.46,0:00:20.52,Cap,,0,0,0,,UNTIL YOU PRESS
+Dialogue: 0,0:00:20.52,0:00:21.50,Cap,,0,0,0,,ONE BUTTON,
+Dialogue: 0,0:00:21.50,0:00:22.05,Cap,,0,0,0,,CANCEL.
+Dialogue: 0,0:00:22.24,0:00:22.84,Cap,,0,0,0,,SO EVERY SHOW
+Dialogue: 0,0:00:22.84,0:00:23.99,Cap,,0,0,0,,HAS ONE JOB.
+Dialogue: 0,0:00:24.34,0:00:24.72,Cap,,0,0,0,,GIVE YOU A
+Dialogue: 0,0:00:24.72,0:00:25.40,Cap,,0,0,0,,REASON TO STAY
+Dialogue: 0,0:00:25.40,0:00:26.53,Cap,,0,0,0,,ONE MORE MONTH.
+Dialogue: 0,0:00:26.90,0:00:27.64,Cap,,0,0,0,,THAT'S WHY SHOWS
+Dialogue: 0,0:00:27.64,0:00:28.30,Cap,,0,0,0,,ARE BUILT TO
+Dialogue: 0,0:00:28.30,0:00:29.52,Cap,,0,0,0,,BE BINGED WITH
+Dialogue: 0,0:00:29.52,0:00:30.54,Cap,,0,0,0,,CLIFFHANGERS,
+Dialogue: 0,0:00:30.54,0:00:31.49,Cap,,0,0,0,,AUTOPLAY,
+Dialogue: 0,0:00:31.66,0:00:31.96,Cap,,0,0,0,,AND THE NEXT
+Dialogue: 0,0:00:31.96,0:00:33.06,Cap,,0,0,0,,EPISODE STARTING IN
+Dialogue: 0,0:00:33.06,0:00:33.65,Cap,,0,0,0,,SECONDS.
+Dialogue: 0,0:00:34.00,0:00:34.82,Cap,,0,0,0,,THEN NETFLIX FOUND
+Dialogue: 0,0:00:34.82,0:00:35.54,Cap,,0,0,0,,MORE MONEY IN
+Dialogue: 0,0:00:35.54,0:00:36.53,Cap,,0,0,0,,THE SAME ACCOUNTS.
+Dialogue: 0,0:00:36.92,0:00:37.80,Cap,,0,0,0,,IN 2023,
+Dialogue: 0,0:00:37.80,0:00:38.36,Cap,,0,0,0,,IT CRACKED DOWN
+Dialogue: 0,0:00:38.36,0:00:39.46,Cap,,0,0,0,,ON SHARED PASSWORDS,
+Dialogue: 0,0:00:39.46,0:00:41.12,Cap,,0,0,0,,TURNING BORROWERS INTO
+Dialogue: 0,0:00:41.12,0:00:42.17,Cap,,0,0,0,,PAYING MEMBERS,
+Dialogue: 0,0:00:42.36,0:00:42.86,Cap,,0,0,0,,AND IT ADDED
+Dialogue: 0,0:00:42.86,0:00:43.74,Cap,,0,0,0,,A CHEAPER PLAN
+Dialogue: 0,0:00:43.74,0:00:44.53,Cap,,0,0,0,,WITH ADS.
+Dialogue: 0,0:00:45.00,0:00:45.88,Cap,,0,0,0,,IN 2025,
+Dialogue: 0,0:00:45.88,0:00:47.34,Cap,,0,0,0,,THOSE ADS BROUGHT
+Dialogue: 0,0:00:47.34,0:00:48.38,Cap,,0,0,0,,IN OVER $1.5
+Dialogue: 0,0:00:48.38,0:00:49.15,Cap,,0,0,0,,BILLION.
+Dialogue: 0,0:00:49.74,0:00:50.75,Cap,,0,0,0,,PUT IT TOGETHER,
+Dialogue: 0,0:00:51.08,0:00:51.86,Cap,,0,0,0,,AND NETFLIX MADE
+Dialogue: 0,0:00:51.86,0:00:53.30,Cap,,0,0,0,,ABOUT $45 BILLION
+Dialogue: 0,0:00:53.30,0:00:54.70,Cap,,0,0,0,,IN 2025.
+Dialogue: 0,0:00:54.70,0:00:56.14,Cap,,0,0,0,,ALMOST ALL OF
+Dialogue: 0,0:00:56.14,0:00:56.54,Cap,,0,0,0,,IT FROM THAT
+Dialogue: 0,0:00:56.54,0:00:57.79,Cap,,0,0,0,,SAME MONTHLY BILL.
+Dialogue: 0,0:00:57.86,0:00:58.30,Cap,,0,0,0,,SO NEXT TIME
+Dialogue: 0,0:00:58.30,0:00:58.76,Cap,,0,0,0,,YOU'RE ABOUT TO
+Dialogue: 0,0:00:58.76,0:00:59.40,Cap,,0,0,0,,CANCEL AND A
+Dialogue: 0,0:00:59.40,0:01:00.32,Cap,,0,0,0,,NEW EPISODE STARTS
+Dialogue: 0,0:01:00.32,0:01:00.99,Cap,,0,0,0,,PLAYING,
+Dialogue: 0,0:01:01.08,0:01:01.99,Cap,,0,0,0,,THAT'S NOT LUCK.
+Dialogue: 0,0:01:02.14,0:01:02.64,Cap,,0,0,0,,THAT'S THE BUSINESS
+Dialogue: 0,0:01:02.64,0:01:03.24,Cap,,0,0,0,,MODEL.

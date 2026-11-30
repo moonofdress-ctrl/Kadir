@@ -1,0 +1,278 @@
+{
+ "name": "friend",
+ "look": "mustard jacket, white T-shirt, jeans, curly black hair, beard",
+ "kind": "standing",
+ "neck_w": 0.2,
+ "neck_z": 1.45,
+ "head_w": 0.8,
+ "place": {
+  "x": 0.0,
+  "d": 2.8,
+  "z": -0.25
+ },
+ "poses": {
+  "f_arms_crossed": {
+   "neck_x": 626.5,
+   "neck_y": 79,
+   "neck_w": 143,
+   "size": 1254,
+   "bottom": 1231
+  },
+  "f_card": {
+   "neck_x": 626.5,
+   "neck_y": 79,
+   "neck_w": 143,
+   "size": 1254,
+   "bottom": 1231
+  },
+  "f_cash": {
+   "neck_x": 625.5,
+   "neck_y": 79,
+   "neck_w": 141,
+   "size": 1254,
+   "bottom": 1231
+  },
+  "f_facepalm_arm": {
+   "neck_x": 627.0,
+   "neck_y": 79,
+   "neck_w": 148,
+   "size": 1254,
+   "bottom": 1231
+  },
+  "f_fist": {
+   "neck_x": 624.0,
+   "neck_y": 79,
+   "neck_w": 142,
+   "size": 1254,
+   "bottom": 1232
+  },
+  "f_idle": {
+   "neck_x": 626.5,
+   "neck_y": 79,
+   "neck_w": 149,
+   "size": 1254,
+   "bottom": 1231
+  },
+  "f_note": {
+   "neck_x": 627.0,
+   "neck_y": 80,
+   "neck_w": 148,
+   "size": 1254,
+   "bottom": 1233
+  },
+  "f_phone": {
+   "neck_x": 626.5,
+   "neck_y": 79,
+   "neck_w": 147,
+   "size": 1254,
+   "bottom": 1232
+  },
+  "f_point": {
+   "neck_x": 626.0,
+   "neck_y": 79,
+   "neck_w": 146,
+   "size": 1254,
+   "bottom": 1232
+  },
+  "f_point_left": {
+   "neck_x": 626.0,
+   "neck_y": 80,
+   "neck_w": 148,
+   "size": 1254,
+   "bottom": 1232
+  },
+  "f_present": {
+   "neck_x": 627.0,
+   "neck_y": 79,
+   "neck_w": 140,
+   "size": 1254,
+   "bottom": 1232
+  },
+  "f_shrug": {
+   "neck_x": 627.0,
+   "neck_y": 79,
+   "neck_w": 144,
+   "size": 1254,
+   "bottom": 1232
+  },
+  "f_think": {
+   "neck_x": 626.5,
+   "neck_y": 79,
+   "neck_w": 149,
+   "size": 1254,
+   "bottom": 1232
+  },
+  "f_walk": {
+   "neck_x": 626.5,
+   "neck_y": 79,
+   "neck_w": 149,
+   "size": 1254,
+   "bottom": 1203
+  },
+  "f_wave": {
+   "neck_x": 626.5,
+   "neck_y": 80,
+   "neck_w": 147,
+   "size": 1254,
+   "bottom": 1232
+  }
+ },
+ "faces": {
+  "angry": {
+   "bbox": [
+    98,
+    56,
+    1149,
+    1193
+   ],
+   "head_x0": 98,
+   "head_x1": 1149,
+   "chin": 1193,
+   "size": 1254
+  },
+  "blink": {
+   "bbox": [
+    98,
+    56,
+    1149,
+    1193
+   ],
+   "head_x0": 98,
+   "head_x1": 1149,
+   "chin": 1193,
+   "size": 1254
+  },
+  "confused": {
+   "bbox": [
+    98,
+    56,
+    1149,
+    1193
+   ],
+   "head_x0": 98,
+   "head_x1": 1149,
+   "chin": 1193,
+   "size": 1254
+  },
+  "grin": {
+   "bbox": [
+    98,
+    56,
+    1149,
+    1193
+   ],
+   "head_x0": 98,
+   "head_x1": 1149,
+   "chin": 1193,
+   "size": 1254
+  },
+  "happy": {
+   "bbox": [
+    98,
+    56,
+    1149,
+    1193
+   ],
+   "head_x0": 98,
+   "head_x1": 1149,
+   "chin": 1193,
+   "size": 1254
+  },
+  "laugh": {
+   "bbox": [
+    98,
+    56,
+    1149,
+    1193
+   ],
+   "head_x0": 98,
+   "head_x1": 1149,
+   "chin": 1193,
+   "size": 1254
+  },
+  "neutral": {
+   "bbox": [
+    98,
+    56,
+    1149,
+    1193
+   ],
+   "head_x0": 98,
+   "head_x1": 1149,
+   "chin": 1193,
+   "size": 1254
+  },
+  "shock": {
+   "bbox": [
+    98,
+    56,
+    1149,
+    1193
+   ],
+   "head_x0": 98,
+   "head_x1": 1149,
+   "chin": 1193,
+   "size": 1254
+  },
+  "side_eye": {
+   "bbox": [
+    98,
+    56,
+    1149,
+    1193
+   ],
+   "head_x0": 98,
+   "head_x1": 1149,
+   "chin": 1193,
+   "size": 1254
+  },
+  "sly": {
+   "bbox": [
+    98,
+    56,
+    1149,
+    1193
+   ],
+   "head_x0": 98,
+   "head_x1": 1149,
+   "chin": 1193,
+   "size": 1254
+  },
+  "talk_a": {
+   "bbox": [
+    98,
+    56,
+    1149,
+    1193
+   ],
+   "head_x0": 98,
+   "head_x1": 1149,
+   "chin": 1193,
+   "size": 1254
+  },
+  "talk_b": {
+   "bbox": [
+    98,
+    56,
+    1149,
+    1193
+   ],
+   "head_x0": 98,
+   "head_x1": 1149,
+   "chin": 1193,
+   "size": 1254
+  },
+  "worried": {
+   "bbox": [
+    98,
+    56,
+    1149,
+    1193
+   ],
+   "head_x0": 98,
+   "head_x1": 1149,
+   "chin": 1193,
+   "size": 1254
+  }
+ }
+}

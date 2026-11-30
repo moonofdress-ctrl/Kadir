@@ -1,0 +1,9 @@
+hero_home_torso.png
+thumb_hand.png
+wall_poster_a.png
+wall_poster_b.png
+houseplant.png
+pizza_box.png
+throw_blanket.png
+sky_night.png
+skyline.png
