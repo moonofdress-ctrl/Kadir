@@ -20,16 +20,16 @@ In 1899 the boss of Coca-Cola signed away bottling for one dollar. Follow that o
 
 ## What the picture shows
 
-One prop runs through the whole film: the contract, a single page that turns into a scroll and never stops unrolling. One dollar bill with eyes lies on the boss's desk from line 3 to line 9; nobody ever picks it up.
+One prop runs through the whole film: the contract, a single page that turns into a scroll and never stops unrolling. One dollar bill with eyes is there from the first frame: it is paid in line 1, lies on the boss's desk in lines 3 and 9, and sits alone on the scales in line 8; nobody ever picks it up.
 
-- Line 1: the first frame is close: the soda boss's hand slides a signed page across a desk, and a hand from the other side puts down one dollar bill. Pull back: behind the boss a wall map of the United States. You stand at the desk and reach for the page too late.
+- Line 1: the first frame is the whole trade: a lawyer holds one dollar bill up at the lens ("$1" above it), the soda boss behind his desk holds the signed page up like a prize, and the map of the United States hangs on the wall behind him. On "almost all of America" the map leaves the wall and flies over the desk into the second lawyer's arms. The dollar lands on the desk; on "billions" the word slams onto the empty wall and the boss's grin drops.
 - Line 2: a drugstore soda fountain, warm light. A soda jerk pulls a handle, a glass fills, you drink it at the marble counter. No bottles anywhere in the shop.
 - Line 3: the boss's office. Two lawyers, hats in hand; one holds an empty glass bottle. The boss shrugs and signs. The camera goes down the page to the bottom: a blank line where the end date would be. The dollar bill blinks on the desk.
 - Line 4: the wall map. The lawyers cut it into slices with scissors and hand them out of the window to a line of local men. On the map small bottling sheds pop up, two, then dozens, then the map is full.
 - Line 5: the street. Crates of plain bottles roll past on carts, every cart with a different family name blank on its side. The boss watches from his window, delighted; on "Wrong" the scroll rolls out of the window behind him and off down the street.
 - Line 6: a storeroom. Sugar sacks with a price tag that climbs. The boss holds a syrup jug with a price chained to it by the scroll; he pulls, the chain holds. Bottlers at the door fold their arms.
 - Line 7: a courtroom, cold blue light. The judge unrolls the scroll along the bench, across the floor, out of the door; it has no end. The gavel comes down. The boss's hat drops.
-- Line 8: the camera follows the scroll through the decades: the boss's successors buy back the map slices one by one, each for a bigger sack of money, until the last and largest slice.
+- Line 8: a pair of brass scales in front of a red curtain. On the left pan sits the one dollar bill. Money sacks drop onto the right pan one by one, piece by piece, and the dollar rides its pan up; the boss stands under it and watches. The last sack is the biggest, the pan drops, and "$12 BILLION" lands above the scales.
 - Line 9: the office from line 3, today, dusty. The dollar bill is still on the desk. Through the window a red delivery truck passes with another company's blank nameplate on its door; you read it and look back at the bill.
 
 ## Alternative hooks

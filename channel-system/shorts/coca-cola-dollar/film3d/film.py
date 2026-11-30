@@ -91,11 +91,11 @@ def build_office():
     light("of_lamp", 'POINT', (DESK[0] - 0.75, DESK[1] - 0.05, DZ + 0.3), 28, (1, 0.8, 0.5), 0.2)
     cyl("inkwell", 0.05, 0.07, (DESK[0] + 0.85, DESK[1] + 0.2, DZ + 0.035), M_DARK, verts=16)
     box("map_frame", (2.9, 0.06, 1.9), (XO - 0.9, 3.12, 2.45), M_CWOOD2, bevel=0.02)
-    quad("map_wall", 2.7, 2.7 * 0.62, img_mat(T("map_usa.png"), emit=0.35), loc=(XO - 0.9, 3.08, 2.45))
     k = light("office_key", 'AREA', (XO - 2.0, -3.0, 3.4), 190, (1.0, 0.86, 0.66), 3.0); aim(k, (XO - 0.2, 1.9, 1.0))
     f2 = light("office_fill2", 'AREA', (XO + 2.8, -1.6, 1.6), 70, (0.6, 0.75, 1.0), 2.5); aim(f2, (XO - 0.2, 1.9, 0.9))
     light("office_rim", 'AREA', (WIN[0], 2.95, 2.5), 170, (0.75, 0.86, 1.0), 1.6, rot=(R(-60), 0, 0))
 build_office()
+MAP_HOME = (XO - 0.9, 3.08, 2.45); MAPW = quad("map_wall", 2.7, 2.7 * 0.62, img_mat(T("map_usa.png"), emit=0.35), loc=MAP_HOME)
 PAGE = quad("page", 0.36, 0.36 * 700 / 520, img_mat(T("contract.png"), emit=0.08), loc=PARK, flat=True)
 DOLLAR = bill("dollar", 0.3, PARK, "peek"); DOLLAR2 = bill("dollar_grin", 0.3, PARK, "run")
 BOTTLE = pic("bottle", "bottle_plain", "bottle.png", 0.12)
@@ -104,7 +104,8 @@ TRUCK = pic("truck", "truck_red", "truck.png", 2.2, emit=1.0); TRUCK_H = 2.2 / a
 STRIP_O = strip("strip_office", 0.36, 14.0)
 PG_HOME = (DESK[0], DESK[1] - 0.2, DZ + 0.05); BILL_HOME = (DESK[0] + 0.62, DESK[1] - 0.25, DZ + 0.03 + 0.127)
 def page_at(loc, tilt=10): PAGE.location = loc; PAGE.rotation_euler = (R(tilt), 0, 0)
-def office_dress(t, dollar=True, page=True):
+def office_dress(t, dollar=True, page=True, wall_map=True):
+    MAPW.location = MAP_HOME if wall_map else PARK; MAPW.rotation_euler = (0, 0, 0); MAPW.scale = (1, 1, 1)
     if page: page_at(PG_HOME)
     if dollar: DOLLAR.location = (BILL_HOME[0], BILL_HOME[1], BILL_HOME[2] + 0.004 * math.sin(t * 2.2))
 
@@ -200,7 +201,7 @@ def sheds(n, t=None, t_each=None):
         else: q.location = loc; q.scale = (1, 1, 1) if i < n else (0.001,) * 3
 
 # ------------------------------------------------------------------ SET: the storeroom
-M_RW = mat("M_rwall", (0.26, 0.12, 0.09), 0.9); M_RF = checker_mat("M_rfloor", (0.1, 0.08, 0.07), (0.13, 0.1, 0.085), 1.2, 0.7)
+M_RW = mat("M_rwall", (0.09, 0.1, 0.26), 0.9); M_RF = checker_mat("M_rfloor", (0.3, 0.12, 0.07), (0.38, 0.17, 0.09), 1.3, 0.6)
 TBL = (XR + 0.1, 1.6); TZ = 0.8
 def build_store():
     box("sr_floor", (9, 9, 0.1), (XR, 0.5, -0.05), M_RF); box("sr_back", (9, 0.3, 5), (XR, 3.3, 2.5), M_RW); box("sr_ceil", (9, 9, 0.2), (XR, 0.5, 4.4), M_RW)
@@ -210,6 +211,7 @@ def build_store():
     box("sr_table", (1.5, 0.8, 0.07), (TBL[0], TBL[1], TZ - 0.035), M_CWOOD2, bevel=0.015)
     for sx in (-0.65, 0.65):
         for sy in (-0.32, 0.32): box(f"sr_leg_{sx}_{sy}", (0.07, 0.07, TZ - 0.07), (TBL[0] + sx, TBL[1] + sy, (TZ - 0.07) / 2), M_CWOOD)
+    box("sr_dado", (9, 0.06, 1.0), (XR, 3.12, 0.5), mat("M_rdado", (0.05, 0.3, 0.3), 0.8)); box("sr_dado_rail", (9, 0.1, 0.08), (XR, 3.1, 1.02), M_CWOOD2)
     box("sr_board", (1.5, 0.05, 1.7), (XR - 1.6, 3.12, 2.2), mat("M_board", (0.9, 0.86, 0.76), 0.8), bevel=0.02)   # the price chart: a bar, no numbers
     box("sr_board_axis", (1.2, 0.02, 0.03), (XR - 1.6, 3.08, 1.55), M_DARK); box("sr_board_axis2", (0.03, 0.02, 1.3), (XR - 2.2, 3.08, 2.2), M_DARK)
     cyl("sr_bulb_cord", 0.008, 1.1, (XR, 1.6, 3.75), M_DARK, verts=6); sphere("sr_bulb", 0.09, (XR, 1.6, 3.15), mat("M_srbulb", (1, 0.85, 0.6), 0.5, emit=6, emit_col=(1, 0.75, 0.4)))
@@ -244,9 +246,33 @@ def build_court():
     f2 = light("court_fill2", 'AREA', (XC + 3.0, -2.0, 1.6), 90, (1.0, 0.7, 0.5), 2.5); aim(f2, (XC, 2.0, 1.2))
     light("court_rim", 'AREA', (XC, 3.3, 4.6), 260, (0.5, 0.65, 1.0), 2.4, rot=(R(-70), 0, 0))
 build_court()
-GAVEL = pic("gavel", "gavel", "gavel.png", 0.4); PERM = red_text("txt_permanent", "PERMANENT", 0.3)
+GAVEL = pic("gavel", "gavel", "gavel.png", 0.4); PERM = text3d("txt_permanent", "PERMANENT", 0.3, mat("M_txt_permanent", (0.9, 0.05, 0.05), 0.4, emit=3.2, emit_col=(1.0, 0.05, 0.04)), PARK, extrude=0.05)
 STRIP_C = strip("strip_court", 0.42, 16.0)
 DROP = quad("strip_court_drop", 0.42, BZ + 0.1, img_mat(T("scroll.png"), emit=0.08), loc=PARK)       # the part that hangs down the front of the bench
+
+# ------------------------------------------------------------------ SET: the scales
+XQ = 600.0; PIV = (XQ, 2.0, 3.4); ARM = 1.3; HANG = 1.35
+M_CURT = [mat(f"M_curtain{i}", c, 0.9) for i, c in enumerate(((0.42, 0.03, 0.06), (0.3, 0.02, 0.05)))]
+def build_scales():
+    box("sc_floor", (14, 12, 0.1), (XQ, 1.0, -0.05), checker_mat("M_scfloor", (0.07, 0.04, 0.05), (0.1, 0.06, 0.07), 1.2, 0.3))
+    for i in range(18): box(f"sc_curtain_{i}", (0.62, 0.3 + 0.14 * (i % 2), 9), (XQ - 5.1 + 0.6 * i, 4.6, 4.5), M_CURT[i % 2], bevel=0.12)   # a red curtain in folds
+    box("sc_pelmet", (12, 0.5, 0.7), (XQ, 4.4, 6.6), mat("M_pelmet", (0.85, 0.6, 0.15), 0.4, 0.6)); cyl("sc_base", 0.55, 0.14, (XQ, 2.0, 0.07), M_BRASS, verts=40)
+    cyl("sc_post", 0.07, PIV[2], (XQ, 2.0, PIV[2] / 2), M_BRASS, verts=20); sphere("sc_knob", 0.14, (XQ, 2.0, PIV[2] + 0.1), M_GOLD)
+    piv = empty("sc_pivot", PIV); box("sc_beam", (ARM * 2 + 0.2, 0.07, 0.09), (0, 0, 0), M_BRASS, parent=piv, bevel=0.02)
+    k = light("scales_key", 'AREA', (XQ - 2.4, -3.5, 5.0), 950, (1.0, 0.88, 0.7), 4.0); aim(k, (XQ, 2.0, 1.8))
+    f2 = light("scales_fill2", 'AREA', (XQ + 3.2, -2.2, 1.6), 140, (0.6, 0.7, 1.0), 3.0); aim(f2, (XQ, 2.0, 1.6))
+    light("scales_rim", 'AREA', (XQ, 4.0, 5.6), 320, (1.0, 0.5, 0.4), 3.0, rot=(R(-110), 0, 0))
+    return piv
+SPIV = build_scales()
+PANS = [(cyl(f"sc_pan_{n}", 0.52, 0.05, PARK, M_BRASS, verts=40), cyl(f"sc_rod_{n}", 0.014, HANG, PARK, M_BRASS, verts=8)) for n in ("l", "r")]
+QSACK = [pic(f"qsack_{i}", "money_sack", "money_sack.png", 0.5, emit=0.4) for i in range(8)]
+def scales(t, tilt):
+    """tilt in degrees, + = the right pan (the cost) goes down. Returns the two pan tops."""
+    a = R(tilt); SPIV.rotation_euler = (0, a, 0); out = []
+    for (pan, rod), sx in zip(PANS, (-1, 1)):
+        ex, ez = PIV[0] + sx * ARM * math.cos(a), PIV[2] - sx * ARM * math.sin(a)
+        rod.location = (ex, PIV[1], ez - HANG / 2); pan.location = (ex, PIV[1], ez - HANG); out.append(Vector((ex, PIV[1], ez - HANG + 0.03)))
+    return out
 
 # ------------------------------------------------------------------ shots
 f = 1 / FPS; L = {i: LN[i]["start"] for i in LN}; E = {i: LN[i]["end"] for i in LN}; A1, A2, A3, A4 = AS
@@ -276,15 +302,24 @@ def hold(p, side, st, o, d=(0, -0.05, 0.02), size=1.0, rot=(0, 0, 0)):
     h = p.hand(side, *st[p.name]); o.location = (h.x + d[0], h.y + d[1], h.z + d[2]); o.scale = (size,) * 3; o.rotation_euler = rot; return h
 
 BO = (DESK[0], 2.5, 0); LA, LB = (XO - 1.3, 1.25, 0), (XO - 1.9, 1.6, 0); HO = (XO + 1.25, 1.0, 0)   # the boss behind his desk, the lawyers, you
-# --- line 1: the page crosses the desk, one dollar comes back
+# --- line 1: frame one is the whole trade: a dollar held up at the lens, the boss, and the country on his wall. Then the map leaves the wall.
+T_AMERICA = wm(1, "America"); LF, LG = (XO - 1.0, 0.55, 0), (XO + 0.75, 0.75, 0)   # the lawyers, close to us, either side of the desk
 def p1a(t, st):
-    u = sm((t - 0.15) / 1.3); page_at((DESK[0] - 0.05, DESK[1] + 0.1 - 0.4 * u, DZ + 0.05), 10)
+    office_dress(t, dollar=False, page=False)
+    h = hold(BOSS, "r", st, PAGE, (0.0, -0.06, 0.16), 1.25, (R(90), 0, R(-8)))     # he holds the contract up like a prize
+    hold(LAWA, "r", st, DOLLAR, (0.0, -0.06, 0.16), 1.7 + 0.06 * math.sin(t * 7), (0, R(6 * math.sin(t * 5)), 0))
+    d = DOLLAR.location; pop(TXT1, t, 0.2, (d[0] + 0.02, d[1] - 0.02, d[2] + 0.5), size=1.0 + 0.04 * math.sin(t * 8))
+    k = sm((t - (T_SOLD + 0.15)) / max(0.5, T_AMERICA + 0.1 - T_SOLD - 0.15))     # "sold ... almost all of America": the map goes over the desk
+    if k > 0:
+        b = Vector(LAWB.hand("l", *st["lawb"])) + Vector((0.1, -0.1, 0.35)); MAPW.location = arc(MAP_HOME, b, k, 0.5)
+        MAPW.scale = (1 - 0.62 * k,) * 3; MAPW.rotation_euler = (0, R(-14 * math.sin(k * math.pi)), 0)
 t = 0
-shot("1a the page", 0, C["s1b"], [(0, (XO - 0.1, 0.75, 1.62), (XO - 0.15, 2.1, 1.14), 44), (T_SOLD, (XO + 0.1, -1.3, 1.4), (XO - 0.3, 2.3, 1.2), 34), (C["s1b"], (XO + 0.2, -2.8, 1.6), (XO - 0.6, 2.9, 1.75), 27)],
-     [who(BOSS, BO, [(0, P(sl=-30, el=-50, sr=20, er=20, lean=6)), (1.3, P(sl=-14, el=-30, sr=20, er=20)), (T_SOLD, P(sl=-60, el=-70, sr=70, er=40, tilt=5))], [(0, "sly"), (1.4, "happy"), (T_SOLD + 0.6, "grin")], blink=(0.9,)),
-      who(LAWA, LA, P(sr=30, er=50), [(0, "side_eye"), (T_SOLD, "happy")]), who(LAWB, LB, P(**ARMS_X), "sly")], p1a, fstop=3.2)
+shot("1a the trade", 0, C["s1b"], [(0, (XO - 0.55, -0.85, 1.32), (XO - 0.45, 2.4, 1.5), 30), (T_SOLD, (XO - 0.4, -1.3, 1.4), (XO - 0.35, 2.4, 1.62), 28), (C["s1b"], (XO - 0.15, -2.0, 1.5), (XO - 0.1, 2.2, 1.5), 27)],
+     [who(BOSS, BO, [(0, P(sl=-20, el=-40, sr=118, er=24, lean=4, tilt=-4)), (T_SOLD, P(sl=-20, el=-40, sr=124, er=18, tilt=4)), (T_SOLD + 0.4, P(sl=-150, el=-10, sr=124, er=18, tilt=6, sq=1.04))], [(0, "sly"), (0.9, "happy"), (T_SOLD + 0.2, "grin")], blink=(0.6,)),
+      who(LAWA, LF, [(0, P(sr=126, er=14, sl=-10, el=-30, lean=4)), (T_SOLD, P(sr=132, er=10, sl=-10, el=-30, lean=6))], [(0, "grin"), (T_SOLD, "sly")], blink=(1.5,)),
+      who(LAWB, LG, [(0, P(sl=-30, el=-40, sr=30, er=40)), (T_SOLD + 0.3, P(sl=-120, el=-30, sr=120, er=30, tilt=-6)), (T_AMERICA + 0.1, P(sl=-100, el=-50, sr=100, er=50, lean=-6, sq=0.97))], [(0, "happy"), (T_SOLD + 0.3, "shock"), (T_AMERICA, "laugh")])], p1a, fstop=4)
 def p1b(t, st):
-    office_dress(t, dollar=False); k = (t - (T_ONE1 - 0.25)) / 0.25
+    office_dress(t, dollar=False, wall_map=False); k = (t - (T_ONE1 - 0.25)) / 0.25
     h = Vector(LAWA.hand("r", *st["lawa"])); land = Vector(BILL_HOME)
     DOLLAR.location = arc(h + Vector((0, -0.05, 0.1)), land, sm(k), 0.25) if k < 1 else land
     DOLLAR.scale = (1, 1 + 0.25 * max(0, 1 - abs(k - 1.2) / 0.25), 1) if k >= 1 else (0.8, 0.8, 0.8)
@@ -295,16 +330,16 @@ shot("1b one dollar", C["s1b"], C["s1c"], [(t, (XO + 0.6, -0.1, 1.25), (BILL_HOM
      [who(BOSS, BO, [(t, P(sl=-60, el=-70, sr=70, er=40)), (T_ONE1 + 0.2, P(sl=-30, el=-90, sr=30, er=90, tilt=-5, sq=1.04))], [(t, "grin"), (T_ONE1 + 0.25, "laugh")]),
       who(LAWA, LA1, [(t, P(sr=96, er=-10, lean=8)), (T_ONE1, P(sr=80, er=20, lean=10)), (T_ONE1 + 0.4, P(sr=20, er=20))], [(t, "sly"), (T_ONE1 + 0.3, "grin")])], p1b, fstop=2.8)
 def p1c(t, st):
-    office_dress(t); TXT1.location = (BILL_HOME[0] + 0.05, DESK[1] + 0.2, DZ + 0.62); TXT1.rotation_euler = (R(90), 0, 0)
+    office_dress(t, wall_map=False); TXT1.location = (BILL_HOME[0] + 0.05, DESK[1] + 0.2, DZ + 0.62); TXT1.rotation_euler = (R(90), 0, 0)
     k = (t - T_BILLIONS) / 0.3
-    if k > 0: TXT1.location = PARK; pop(TXTB, t, T_BILLIONS, (DESK[0] + 0.1, DESK[1] + 0.3, DZ + 0.95 + 0.02 * math.sin(t * 20) * max(0, 1 - k / 3)), size=1.0)
+    if k > 0: TXT1.location = PARK; pop(TXTB, t, T_BILLIONS, (DESK[0] + 0.1, DESK[1] - 0.2, DZ + 1.05 + 0.02 * math.sin(t * 20) * max(0, 1 - k / 3)), size=0.95)
 t = C["s1c"]
 shot("1c billions", C["s1c"], C["a1"], [(t, (XO + 0.35, -1.5, 1.35), (DESK[0] + 0.1, 2.3, 1.3), 34), (T_BILLIONS + 0.3, (XO + 0.3, -1.1, 1.38), (DESK[0] + 0.1, 2.3, 1.42), 36), (C["a1"], (XO + 0.3, -0.95, 1.38), (DESK[0] + 0.1, 2.3, 1.44), 36)],
      [who(BOSS, BO, [(t, P(sl=-30, el=-90, sr=30, er=90)), (T_BILLIONS + 0.1, P(sl=-70, el=-80, sr=70, er=80, tilt=6, sq=0.95)), (T_HOW, P(sl=-20, el=-20, sr=20, er=20, tilt=-8))], [(t, "laugh"), (T_BILLIONS + 0.05, "shock"), (T_HOW, "worried")])], p1c, fstop=3.2)
 t = C["a1"]
 shot("a1 bought it", C["a1"], C["s2"], [(t, (XO + 0.95, -0.9, 1.05), (HO[0], 1.0, 1.0), 36), (C["s2"], (XO + 0.98, -0.75, 1.05), (HO[0], 1.0, 1.01), 37)],
      [who(HERO_P, HO, [(t, P(sr=30, er=60)), (t + 0.35, P(sl=-70, el=-50, sr=110, er=30, tilt=7, lean=4))], [(t, "confused"), (t + 0.3, "grin")], talk=[(A1["start"], A1["end"])])],
-     lambda t, st: (office_dress(t), hold(HERO_P, "r", st, DOLLAR2, (0.02, -0.06, 0.12), 0.7)), fstop=2.2)
+     lambda t, st: (office_dress(t, wall_map=False), hold(HERO_P, "r", st, DOLLAR2, (0.02, -0.06, 0.12), 0.7)), fstop=2.2)
 
 # --- line 2: a fountain drink
 JK = (CTR[0] + 0.5, 2.62, 0.5); HF = (CTR[0] - 0.56, 0.85, 0)
@@ -398,14 +433,16 @@ shot("6c the pull", C["s6c"], C["s7a"], [(t, (XR - 0.1, -3.3, 1.4), (XR - 0.15, 
      lambda t, st: store(t, st, 1.0), fstop=3.2)
 
 # --- line 7: the judge finds no exit
-JG = (BEN[0] - 0.5, BEN[1] + 0.75, 1.3); KB = (XC - 1.15, 0.9, 0); KA, KL = (XC + 0.95, 0.95, 0), (XC + 1.5, 1.3, 0); HK = (XC - 0.4, -0.6, 0)
+JG = (BEN[0] - 0.5, BEN[1] + 0.75, 1.0); KB = (XC - 1.15, 0.9, 0); KA, KL = (XC + 0.95, 0.95, 0), (XC + 1.5, 1.3, 0); HK = (XC - 0.4, -0.6, 0)
+JSC = 1.4
 def court(t, st, t_roll, gavel=True):
+    JUDGE.root.scale = (JSC,) * 3
     k = sm((t - t_roll) / 1.6)
     if t >= t_roll - 0.3:
         DROP.location = (BEN[0] + 0.25, BEN[1] - 0.47, BZ / 2 + 0.04); STRIP_C.location = (BEN[0] + 0.25, BEN[1] - 0.5 - 9.5 * k, 0.012)
     if gavel and "judge" in st:
-        hit = max(0, 1 - abs(t - T_PERM) / 0.14); hold(JUDGE, "r", st, GAVEL, (0.12, -0.06, 0.12), 1.0, (0, R(-50 + 70 * hit), 0))
-    if t >= T_PERM: pop(PERM, t, T_PERM, (BEN[0] + 0.75, 3.5, 2.75), size=0.8)        # on the panel behind the bench, clear of everyone
+        hit = max(0, 1 - abs(t - T_PERM) / 0.14); h = JUDGE.hand("r", *st["judge"]); GAVEL.location = (JG[0] + (h.x - JG[0]) * JSC + 0.14, h.y - 0.08, JG[2] + (h.z - JG[2]) * JSC + 0.14); GAVEL.scale = (1.4,) * 3; GAVEL.rotation_euler = (0, R(-50 + 70 * hit), 0)
+    if t >= T_PERM: pop(PERM, t, T_PERM, (XC, 1.5, 2.02), size=1.25 + 0.03 * math.sin(t * 9))       # across the room, above every head and below the judge's face
 t = C["s7a"]
 shot("7a the judge reads", C["s7a"], C["s7b"], [(t, (XC + 0.2, -4.4, 1.5), (XC, 2.6, 1.9), 28), (T_READ + 0.6, (XC + 0.4, -3.0, 0.7), (XC + 0.2, 2.4, 1.7), 26), (T_EXIT, (XC + 0.5, -2.6, 0.5), (XC + 0.2, 2.4, 1.6), 24), (T_PERM + 0.2, (XC + 0.1, -3.6, 1.6), (XC, 2.5, 1.6), 28), (C["s7b"], (XC + 0.1, -3.4, 1.6), (XC, 2.5, 1.62), 28)],
      [who(JUDGE, JG, [(t, P(sl=-30, el=-70, sr=30, er=70, lean=6)), (T_PERM - 0.25, P(sl=-30, el=-70, sr=150, er=10, tilt=-4)), (T_PERM, P(sl=-30, el=-70, sr=70, er=30, lean=10)), (T_PERM + 0.5, P(sl=-30, el=-70, sr=40, er=60))], [(t, "look_down"), (T_EXIT - 0.2, "side_eye"), (T_PERM - 0.2, "neutral")], blink=(t + 1.1,)),
@@ -421,22 +458,31 @@ shot("a3 forever forever", C["a3"], C["s8a"], [(t, (XC - 0.1, -2.5, 1.05), (HK[0
      [who(HERO_P, HK, [(t, P(sr=30, er=60)), (t + 0.3, P(sl=-110, el=-30, sr=110, er=30, tilt=-8))], [(t, "shock"), (t + 0.9, "confused")], talk=[(A3["start"], A3["end"])])],
      lambda t, st: court(t, st, T_READ + 0.2, gavel=False), fstop=2.2)
 
-# --- line 8: bought back piece by piece
+# --- line 8: one dollar on one pan; what it cost, piece by piece, on the other
 PB_T = [T_DECADES - 0.3 + (T_2010 - 0.5 - T_DECADES) * i / 6 for i in range(7)] + [T_BIGGEST + 0.1]
+QB = (XQ - 0.8, 0.9, 0)
+def tilt8(t):
+    a = -7.0                                                             # the dollar alone: its pan is the low one
+    for i, t0 in enumerate(PB_T):
+        k = (t - t0 - 0.45) / 0.3
+        if k > 0: a += (11.0 if i == 7 else 3.2) * back(min(1, k), 2.2)
+    return a + 0.5 * math.sin(t * 2.3)
 def p8(t, st):
-    sheds(len(SHEDS)); BOSS.root.scale = (GSC,) * 3
-    for i, ((disc, loc, (x, y)), sack, t0) in enumerate(zip(PATCH, MSACK, PB_T)):
-        k = (t - t0) / 0.5
+    left, right = scales(t, tilt8(t))
+    DOLLAR.location = (left.x, left.y - 0.06, left.z + 0.19); DOLLAR.scale = (1.5, 1.5, 1.5)
+    for i, (sack, t0) in enumerate(zip(QSACK, PB_T)):
+        k = (t - t0) / 0.45; big = i == 7; sz = 2.1 if big else 1.0
         if k < 0: continue
-        if k < 1: sack.location = arc(Vector((GIANT[0] + (x - 500) * 0.003, 3.5, 3.4)), mw(x, y, 0.2), sm(k), 0.5); sack.rotation_euler = (0, k * 4, 0); sack.scale = ((2.2 if i == 7 else 1.3),) * 3
-        else: disc.location = loc; g = back(min(1, (k - 1) / 0.5)); disc.scale = (g, g, 1)
-    if t >= T_TWELVE - 0.05: pop(N12, t, T_TWELVE - 0.05, mw(500, 640, 0.42), rot=(R(90) - TILT * 0.4, 0, 0), size=1.35 + 0.04 * math.sin(t * 9))
+        home = right + Vector(((-0.3, 0.05, 0.32, -0.12, 0.2, -0.28, 0.12, 0.0)[i], -0.05 - 0.012 * i, (0.26, 0.26, 0.26, 0.62, 0.62, 0.3, 0.95, 0.6 * sz)[i] * (1 if not big else 1)))
+        sack.location = arc(home + Vector((1.6, 0, 3.4)), home, min(1, k), 0.2) if k < 1 else home
+        sack.rotation_euler = (0, (1 - min(1, k)) * 3 + (0.3 if i % 2 else -0.3) * (0 if big else 1), 0); sack.scale = (sz * (1 + 0.12 * max(0, 1 - abs(k - 1.15) / 0.2)),) * 3
+    if t >= T_TWELVE - 0.05: pop(N12, t, T_TWELVE - 0.05, (XQ, 1.9, 4.2), size=1.6 + 0.04 * math.sin(t * 9))
 t = C["s8a"]
-shot("8a piece by piece", C["s8a"], C["s8b"], [(t, (XM - 0.8, -4.2, 2.7), mw(430, 300), 30), (C["s8b"], (XM + 0.5, -4.0, 2.9), mw(540, 290), 30)],
-     [who(BOSS, GIANT, [(t, P(sl=-60, el=-90, sr=60, er=90))] + [(PB_T[i] - 0.25, P(sl=(-150 if i % 2 else -60), el=-20, sr=(60 if i % 2 else 150), er=20, lean=4)) for i in range(7)], [(t, "worried"), (PB_T[3], "side_eye"), (PB_T[5], "worried")])], p8, fstop=5.6, dip=True)
+shot("8a piece by piece", C["s8a"], C["s8b"], [(t, (XQ - 0.3, -3.6, 1.6), (XQ - 0.2, 2.0, 2.0), 34), (C["s8b"], (XQ + 0.1, -4.2, 1.7), (XQ, 2.0, 2.1), 34)],
+     [who(BOSS, QB, [(t, P(sl=-20, el=-40, sr=20, er=40))] + [(PB_T[i] + 0.4, P(sl=-60, el=-80, sr=60, er=80, tilt=(-8 if i % 2 else 8), sq=(0.96 if i % 2 else 1.0))) for i in range(7)], [(t, "happy"), (PB_T[1], "confused"), (PB_T[3], "worried"), (PB_T[5], "shock")])], p8, fstop=4, dip=True)
 t = C["s8b"]
-shot("8b twelve billion", C["s8b"], C["s9a"], [(t, (XM + 0.3, -3.2, 2.5), mw(540, 300), 34), (T_TWELVE + 0.2, (XM + 0.2, -4.4, 2.7), mw(520, 220), 30), (C["s9a"], (XM + 0.2, -4.6, 2.7), mw(520, 210), 30)],
-     [who(BOSS, GIANT, [(t, P(sl=-60, el=-90, sr=60, er=90)), (T_BIGGEST, P(sl=-150, el=-20, sr=150, er=20, lean=4)), (T_TWELVE, P(sl=-70, el=-100, sr=70, er=100, tilt=-8, sq=0.95))], [(t, "worried"), (T_TWELVE - 0.05, "shock")])], p8, fstop=5.6)
+shot("8b twelve billion", C["s8b"], C["s9a"], [(t, (XQ + 0.4, -3.3, 1.6), (XQ + 0.5, 2.0, 1.9), 34), (T_TWELVE - 0.1, (XQ + 0.05, -4.3, 1.6), (XQ, 2.0, 2.2), 34), (T_TWELVE + 0.05, (XQ + 0.05, -4.42, 1.56), (XQ, 2.0, 2.3), 33), (C["s9a"], (XQ, -4.7, 1.6), (XQ, 2.0, 2.35), 33)],
+     [who(BOSS, QB, [(t, P(sl=-60, el=-80, sr=60, er=80)), (T_BIGGEST + 0.5, P(sl=-150, el=-20, sr=150, er=20, tilt=-10, sq=1.06)), (T_TWELVE, P(sl=-70, el=-100, sr=70, er=100, tilt=-12, sq=0.9))], [(t, "worried"), (T_BIGGEST + 0.5, "shock")])], p8, fstop=4)
 
 # --- line 9: the dollar is still there; outside, the truck is somebody else's
 HW = (XO + 1.15, 2.5, 0)
@@ -461,16 +507,16 @@ shot("a4 it is", C["a4"], DUR + 1, [(t, (XO + 0.9, -0.3, 1.2), (XO + 1.05, 2.3, 
 # ------------------------------------------------------------------ second angles: no shot holds one view for more than about three seconds
 BH = (GIANT[0], GIANT[1], GIANT[2] + 1.14 * GSC)                       # the giant's face
 ins(T_BEST - 0.1, T_RIGHT - 0.1, [(T_BEST - 0.1, (XM + 0.5, -2.2, 3.0), BH, 44), (T_RIGHT - 0.1, (XM + 0.45, -1.9, 3.0), BH, 46)], 4)                      # the boss, delighted
-_j = (JG[0], JG[1], JG[2] + 1.1)
-ins(T_EXIT - 0.5, T_PERM - 0.3, [(T_EXIT - 0.5, (XC + 0.3, -0.4, 2.3), _j, 46), (T_PERM - 0.3, (XC + 0.25, -0.2, 2.3), _j, 48)], 3.2)                      # the judge looks up from the page
-ins(PB_T[3] - 0.1, PB_T[5] + 0.1, [(PB_T[3] - 0.1, (XM - 0.6, -2.2, 3.0), BH, 44), (PB_T[5] + 0.1, (XM - 0.5, -1.9, 3.0), BH, 46)], 4)                    # the boss pays, and pays
+_j = (JG[0], JG[1], JG[2] + 1.14 * JSC)
+ins(T_EXIT - 0.5, T_PERM - 0.3, [(T_EXIT - 0.5, (XC + 0.3, -1.2, 2.35), _j, 44), (T_PERM - 0.3, (XC + 0.25, -1.0, 2.35), _j, 46)], 3.2)                      # the judge looks up from the page
+ins(PB_T[3] - 0.1, PB_T[5] + 0.1, [(PB_T[3] - 0.1, (XQ - 1.45, -0.6, 2.1), (XQ - 1.3, 2.0, 2.3), 40), (PB_T[5] + 0.1, (XQ - 1.45, -0.4, 2.3), (XQ - 1.3, 2.0, 2.6), 42)], 2.8)                # the dollar, riding its pan up
 
 # ------------------------------------------------------------------ apply one time
 cam_d = bpy.data.cameras.new("CAM"); cam_d.sensor_fit = 'VERTICAL'; cam_d.sensor_height = 36; cam_d.clip_start = 0.05; cam_d.clip_end = 500; cam_d.dof.use_dof = True
 CAMO = bpy.data.objects.new("CAM", cam_d); COL.objects.link(CAMO); S.camera = CAMO
 LIGHTS = [o for o in bpy.data.objects if o.type == 'LIGHT']
 LOOSE = ([PAGE, DOLLAR, DOLLAR2, BOTTLE, TXT1, TXTB, TRUCK, STRIP_O, GL_E, GL_F, SCIS, N2, N1000, N12, N2010, STRIP_M, BAR, ARROW, JUG, LOCK, FIXED, STRIP_R, GAVEL, PERM, STRIP_C, DROP]
-         + MSACK + SLICES + [q for q, _ in MBOT] + [d for d, _, _ in PATCH])
+         + MSACK + QSACK + SLICES + [o for pr in PANS for o in pr] + [q for q, _ in MBOT] + [d for d, _, _ in PATCH])
 def shot_at(t):
     for s in SHOTS:
         if s["t0"] <= t < s["t1"]: return s
@@ -479,7 +525,7 @@ def apply(t):
     s = shot_at(t)
     for p in CAST: p.root.location = PARK; p.root.scale = (1, 1, 1)
     for o in LOOSE: o.location = PARK; o.rotation_euler = (0, 0, 0); o.scale = (1, 1, 1)
-    TAPH.rotation_euler = (0, 0, 0)
+    TAPH.rotation_euler = (0, 0, 0); SPIV.rotation_euler = (0, 0, 0)
     loc, tgt, lens, fst = cam_at(s, t)
     loc = (loc[0] + 0.01 * math.sin(t * 1.3), loc[1], loc[2] + 0.007 * math.sin(t * 1.9 + 1))
     CAMO.location = loc; aim(CAMO, tgt); cam_d.lens = lens
@@ -513,13 +559,19 @@ if mode == "events":
     ev = dict(dur=DUR, draft=DRAFT, cuts=all_cuts(SHOTS), dips=[round(s["t1"], 3) for s in SHOTS if s["dip"]], shots=[[s["name"], round(s["t0"], 2), round(s["t1"], 2)] for s in SHOTS],
               sfx=[["paper", 0.3], ["pop", T_ONE1], ["boom", T_BILLIONS], ["pop", T_PULLED + 0.75], ["paper", T_SIGNED - 0.15], ["pop", T_ONE3], ["pop", T_END]]
                   + [["paper", x] for x in SL_T] + [["pop", T_TWO], ["boom", T_THOUSAND], ["pop", T_EVERY], ["paper", T_WRONG], ["boom", T_WRONG], ["pop", T_FIXED], ["boom", T_SHOT + 0.3], ["paper", T_READ + 0.2],
-                     ["boom", T_PERM]] + [["cash", x + 0.5] for x in PB_T] + [["pop", T_2010], ["boom", T_TWELVE], ["paper", C["s9a"] + 0.2], ["pop", T_DOOR]])
+                     ["boom", T_PERM]] + [["cash", x + 0.45] for x in PB_T] + [["pop", T_2010], ["boom", T_TWELVE], ["paper", C["s9a"] + 0.2], ["pop", T_DOOR]])
     json.dump(ev, open(os.path.join(OUT, "events.json"), "w"), indent=1); print("events written")
 elif mode in ("stills", "sheet"):
     d = os.path.join(FILM, "stills"); os.makedirs(d, exist_ok=True)
     ts = [float(x) for x in ARGS[1].split(",")] if mode == "stills" else [round(s["t0"] + (min(s["t1"], DUR) - s["t0"]) * k, 2) for s in SHOTS for k in ((0.5,) if s["t1"] - s["t0"] < 1.6 else (0.2, 0.8))]
     sc = int(ARGS[-1]) if len(ARGS) > (2 if mode == "stills" else 1) else 40
     for t in ts: render(t, os.path.join(d, f"t{t:05.2f}.png"), sc)
+elif mode == "preview":                                              # motion check: every third frame, small, into film/preview
+    a, b = (float(ARGS[1]), min(float(ARGS[2]), DUR)) if len(ARGS) > 2 else (0.0, DUR); sc = int(ARGS[3]) if len(ARGS) > 3 else 25
+    d = os.path.join(FILM, "preview"); os.makedirs(d, exist_ok=True)
+    for fr in range(int(round(a * FPS)), int(round(b * FPS)), 3):
+        p = os.path.join(d, f"f{fr:04d}.png")
+        if not os.path.exists(p): render(fr / FPS, p, sc)
 elif mode == "anim":
     a, b = float(ARGS[1]), min(float(ARGS[2]), DUR); sc = int(ARGS[3]) if len(ARGS) > 3 else 100
     d = os.path.join(FILM, "frames" if sc == 100 else f"frames{sc}"); os.makedirs(d, exist_ok=True)

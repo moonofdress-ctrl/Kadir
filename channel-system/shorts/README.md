@@ -35,7 +35,7 @@ Both finished Shorts are single Blender scripts where every frame is a function 
 - Not in git: `build/` (frames, about 7 GB an episode) and `renders/` (the MP4s). A new PC renders all frames
   again (about 1.5 hours an episode) before it can change one part.
 - Third Short, `coca-cola-dollar` (branch `shorts/coca-cola-contract`, started 30 Nov on the second PC): script approved by the user;
-  `film3d/film.py` has all five sets, six puppets, every shot and three second angles, blocked on a DRAFT timeline (no voice yet).
+  `film3d/film.py` has all six sets, six puppets, every shot and three second angles, blocked on a DRAFT timeline (no voice yet).
   All 23 painted pictures are in `assets/art` (how they were made: the top of `assets/art/prompts_art.md`).
   `python -I coca-cola-dollar/film3d/prep.py` makes the textures and the draft timeline; `python -I coca-cola-dollar/film3d/check.py`
   renders 21 check stills onto `build/sheet_1.jpg` (the last one is kept as `storyboard_draft.jpg`).
@@ -70,3 +70,8 @@ Each of these cost a render round. The first still sheet of a new film had every
   its height from its picture (`th()` in the Coca-Cola film), not from a fixed number: painted art is not shaped like the stand-ins.
 - **Generated art comes four to a sheet on white**, and `film3d/cut_sheet.py` cuts it apart by a flood fill from the border.
   A global white key (what `compose_art.py` does when a picture has no transparency) eats shirts, labels and lenses.
+- **Frame one is the whole idea.** The first draft opened on a man at a desk; the fix was to put the three things the first
+  sentence is about (the dollar, the seller, the country) in the first frame, with the number on screen before it is spoken.
+- **One place is used for at most two lines.** A third visit reads as a repeat; the biggest number of the film gets a set of its own.
+- **Each set has its own wall colour**, and it is not the colour of the furniture: a brown room with brown wood and a brown jug is one blob.
+- **`-- preview [t0 t1] [scale%]`** renders every third frame small into `film/preview`: look at motion there, never in full frames.
