@@ -17,7 +17,7 @@ Run from this folder: `python -I engine/make.py <slug>` (all steps) or name step
 `python -I engine/make.py netflix-money plan build sheet`.
 Render speed: about 3.5 s a frame (Eevee, depth of field, motion blur): 55 s of film is about 90 minutes.
 
-Shorts so far: `netflix-money` (v4, the first through the engine), `credit-card-money` (script only).
+Shorts so far: `netflix-money` (v4, the first through the engine), `credit-card-money`, `coca-cola-dollar` (in work).
 
 ## Where we are (30 Nov 2026): the two finished Shorts use the film scripts, not the engine
 
@@ -34,5 +34,13 @@ Both finished Shorts are single Blender scripts where every frame is a function 
 - Second angles inside a shot are `ins(t0, t1, camera keys, fstop)` near the end of each film.py.
 - Not in git: `build/` (frames, about 7 GB an episode) and `renders/` (the MP4s). A new PC renders all frames
   again (about 1.5 hours an episode) before it can change one part.
+- Third Short, `coca-cola-dollar` (branch `shorts/coca-cola-contract`, started 30 Nov on the second PC): script approved by the user;
+  `film3d/film.py` has all five sets, six puppets and every shot, blocked on a DRAFT timeline (no voice yet).
+  `python -I coca-cola-dollar/film3d/prep.py` makes the textures and the draft timeline; `python -I coca-cola-dollar/film3d/check.py`
+  renders 21 check stills onto `build/sheet_1.jpg` (last one kept as `storyboard_draft.jpg`).
+  Owed: the user's `audio/voice_arthur.wav` and `audio/asides_dylan.wav` (texts beside them), then align, pace, `build_audio.py`,
+  re-check every shot on the real clock, second angles (`ins`), frames, `film_post.py` (its caption key words and output name
+  are still the credit card's). Painted art is optional: `assets/art/prompts_art.md`; code-drawn stand-ins are used until then.
+  Before publishing, open a source for the one-dollar price (script.md, Check before you publish).
 - State: credit card Short uploaded by the user on 30 Nov; Netflix Short had a last polish pass the same day
   (city insert at line 6, close-up in aside 3, wider tower insert).
